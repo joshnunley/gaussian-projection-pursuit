@@ -1,0 +1,16 @@
+Triangle.lean
+TailProduct.lean
+HeadIdentity.lean
+OrderedEquation.lean
+OrderedInverse.lean
+ThreeReplica.lean
+RightLimits.lean
+TangentInverse.lean
+PriceOrder.lean
+PriceEndpoint.lean
+PriceCertificate.lean
+Replica.lean
+Response.lean
+Gradient.lean
+Labels.lean
+LabelTransfer.lean
