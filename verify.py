@@ -38,7 +38,7 @@ def check_record():
     with TemporaryDirectory() as folder:
         path = Path(folder)
         def read():
-            return run([sys.executable,"inspect_reports.py",folder],cwd=src,stdout=PIPE,stderr=PIPE,text=True)
+            return run([sys.executable,"inspect_reports.py",folder],cwd=src,stdout=PIPE,stderr=PIPE,universal_newlines=True)
         for name,result in zip(modules,parts[2::2]):
             (path / (name+".log")).write_text(result)
         clean = read()
