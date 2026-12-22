@@ -432,3 +432,10 @@ SequenceUniform.lean
 BestRisk.lean
 FreshScore.lean
 HiddenRisk.lean
+Congruence.lean
+ScheduleForm.lean
+StepCoefficients.lean
+BackwardValue.lean
+Majorant.lean
+OverlapValue.lean
+ValueFormula.lean

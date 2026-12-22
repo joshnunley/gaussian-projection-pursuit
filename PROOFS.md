@@ -18,7 +18,8 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 | Equation (20), lost second moments | The whole statement and the lower semicontinuity that follows it, for continuous schedules converging pointwise and any continuous nondecreasing positive price, with no unproved input. See [Costs](#costs) | Nothing. A process is part of the data for a general continuous schedule. Its existence is proved for piecewise linear schedules |
 | Equation (23), cost of the frame | The form with a log determinant for each jump | The form with integrals along the segments |
 | **Theorem 9**, empirical risk | The whole theorem, with no unproved input: the possible laws of labels and fitted scores, with free, fixed and convergent overlaps, a fit that sees only labels and data, equation (24), and the limits of the overlaps and of the score at a new observation. See [Theorem 9](#theorem-9) | Nothing in the statement. The remarks after it, on auxiliary parameters and on convergence in probability with two moments, are written |
-| Equation (25), and the example of a nonconvex set of laws | Nothing specific | Written |
+| **Equation (25)**, the variational value | The formula for every bounded continuous score and every overlap, singular or not, with the infimum over step functions $M$, $\lambda$ and positive definite $C$, and no unproved input. See [Equation (25)](#equation-25) | The remark that integrable $M$ and $\lambda$ and singular $C$ leave the infimum unchanged |
+| The example of a nonconvex set of laws | Nothing specific | Written |
 | **Corollary 10**, unbounded labels | Clipping, tail limits and the transfer through suprema and infima | Instantiation with the models of the paper |
 
 ## Theorem 1
@@ -348,6 +349,26 @@ The rows $x_i$ are independent standard Gaussian vectors in dimension $d$, $n/d\
 | Uniform convergence from convergence along sequences | [SequenceUniform](lean/SequenceUniform.lean) |
 | Equation (24), the maximum over all frames, and the limits of the overlaps | [BestRisk](lean/BestRisk.lean) |
 | The score at a new observation | [FreshScore](lean/FreshScore.lean) |
+
+## Equation (25)
+
+`value_formula` in [ValueFormula](lean/ValueFormula.lean) is the formula of the paper, with no unproved input. Let $h$ be bounded and continuous, $u^2=1/\alpha$, $\mathbb E|Y|^4<\infty$ and $R\in\mathcal R$. Then $v_h(R)$, the largest value over $\mathcal H$, is attained and is the infimum over all `Coefficients (1 - Rᵀ * R)` of
+
+$$\mathbb E f_Y(0,R^\top G)+\frac1{2\alpha}\int_0^1\mathrm{tr}\Big[M(t)\Big(C+\int_t^1\lambda(s)M(s)\,ds\Big)^{-1}\Big]dt .$$
+
+The statement concerns $\mathcal H$ only, so it needs no observations. `value_inf` writes it with an infimum, and `value_all` adds the maximum over $R$, the dual form of the conjecture that the paper cites.
+
+`Coefficients Q` in [StepCoefficients](lean/StepCoefficients.lean) consists of a partition of $[0,1]$, step functions $M\succeq0$ with integral $Q$ and $\lambda\ge0$ nondecreasing on it, and $C\succ0$. `cost` is the integral above for these functions. `back` in [BackwardValue](lean/BackwardValue.lean) is $f_y(0,x)$: it starts from $\sup_z\{h(y,x+z)-z^\top C^{-1}z/2\}$ and takes the logarithmic mean of mass $\lambda$ over each interval, from the last to the first.
+
+| Step | File |
+|---|---|
+| Equation (22) with the recursion in place of the process | [ScheduleForm](lean/ScheduleForm.lean) |
+| Costs under $M=TST$ for a symmetric $T$, singular or not. No reduction to the range of $T$ is needed: one direction adds $\delta I$ to the terminal matrix, the other passes to the limit in $(TC^{-1}T+\kappa I)^{-1}$ | [Congruence](lean/Congruence.lean) |
+| The cost integral as a sum over the intervals | [StepCoefficients](lean/StepCoefficients.lean) |
+| The formula for bounded Lipschitz scores | [BackwardValue](lean/BackwardValue.lean) |
+| The largest average over the feasible laws is attained and equals the value in (22) | [OverlapValue](lean/OverlapValue.lean) |
+| Lipschitz functions that decrease to a bounded continuous one | [Majorant](lean/Majorant.lean) |
+| The formula for bounded continuous scores | [ValueFormula](lean/ValueFormula.lean) |
 
 ## Corollary 10
 

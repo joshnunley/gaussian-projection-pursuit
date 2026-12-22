@@ -7,6 +7,7 @@
   "Arrival.lean": "b85a5db3eaa6267b857e3a005427c8f5d9a47fe38acc85282599aa9f3e10a838",
   "Averages.lean": "7b9651ecd3040b32cd44192c9c5e1c5f0d1d1996fcf84b5236a81d1649c27272",
   "Avg.lean": "5ecaa488003c088a2ceb12c339284289b6d989aa3e1cb0d78e0cf42804cd9353",
+  "BackwardValue.lean": "5c14ed217390b7003e7f32fa2c849539a4468482f2c96579bce28259b8602b20",
   "Band.lean": "b94da85e6f4c96990fbd2110c7dce4649e797e3e19669a603c2cc7177b1a0c82",
   "BandFlow.lean": "dffc5a60a0e49cc07f82289fd55c220fe38ea18b550a4350dca15e39cefd6294",
   "BandTest.lean": "d0ea942ff415ab6a2fdde7d6bd6d40eff79167c55d30e67ff17bfdd781f863e9",
@@ -78,6 +79,7 @@
   "Compose.lean": "25bdfa34e3968280e70f845683d775ac70c2934eb266cad2c918909c211831b8",
   "Conditional.lean": "b427ddcef4bddfca224c2a0cf6b0cc4453a39e2526d1ad7de3801a5dab55d136",
   "Cones.lean": "67ffec223266e988a4e3c6c169d7c726aad7d93ba714cfa48105ef56173bd89b",
+  "Congruence.lean": "16e2158e2ca78249e5e0eaa68c0f3cd47298a113223c0e212f6839defd32541f",
   "Control.lean": "414f53612d4285de2d75e8470720ba668bf2c2330be0f03cddc68ac6f1a45b63",
   "Cool.lean": "99a184062e5f0311f0cc86999bc219df37834e1d98268a74bf41c5fe501be148",
   "Cooled.lean": "4780fa65c9548709f57e136436e00991a1936026ce0e70cc21ea1689db5ab928",
@@ -189,6 +191,7 @@
   "Lost.lean": "e135f7825ac77906a0613b02c1c8e91d01191d158315b49cfffb1e69aabb0965",
   "LowerBound.lean": "03869c34c261cb97f44867487b4ca978979b6ee8bf7597072ff0daa188cc77b0",
   "LowerPath.lean": "d76e73c84e5edc7064b1150ec1f3d75f33077070c9e4fb8e534aa9b0bc4fd042",
+  "Majorant.lean": "e7aa341ddf645da411e38bf09690db38e0d8b3668efb0f71dd4e3b408d72dd90",
   "March.lean": "7506961959852cd037d0b21a8847306361841c4d30c82bfd63a96b572d654121",
   "MarchPair.lean": "a1b11d818ba6315ea3e80d1d63aa7afca444de970e2bd11c3980187150db7f2b",
   "MarchSlope.lean": "b1bf303bdace5e8d9d35861ee262a95eeecdf967fdc7d65204923fb4a932f91a",
@@ -215,6 +218,7 @@
   "OrderedInverse.lean": "4525542c160461488cf456f786d99de7666a517b40bed108a3b6ac0de389efc0",
   "Overlap.lean": "6b516d525db6258900956213d920d094d53f5cedd36467783789985dd4d728a6",
   "OverlapLaw.lean": "2c95aa1df300086e2fba4955296b89354dd46ed8cfa06a44d838418b9dcc31c5",
+  "OverlapValue.lean": "3625e77980ddfa2362982558af886de76b347ec6b1c2f0cad9f991bd2cfd70f6",
   "PairRule.lean": "f7ea4d7463d26a66516b74b9c4ba572957b0e184e47a09a956ae368e9b1795b7",
   "PairSplit.lean": "9c26d72e2e7f616414116533ddd28c662dd0517a69606c1573b6a939e125e563",
   "PathAverage.lean": "fa8ba6d154cf5317626726b7bb09e35f2971149875531ad050d051b7e6e167ea",
@@ -341,6 +345,7 @@
   "SceneTangent.lean": "bfa814a7c3a0ab0c2762c174c6cba5e595a50a961e97e6cfb8a56ad0e4f106c1",
   "SceneTurn.lean": "381b59aca1adf41c196c34e62c60ed5760b0f76dcaf933b5570e15bd1329a9e1",
   "Sched.lean": "7c6275b490575766ef7f00fcbb24a15308cbc107dc40f07577f7a1382e8a2cb6",
+  "ScheduleForm.lean": "cc796ece4c76e5ea5b84dd0db225676ad2b11ac942f38d0e875926eb81eae315",
   "Separate.lean": "430b79a52b5cbd78e6c33f4c9dee92bcedc97ade792d81d5522f30fa6ba3b703",
   "SequenceUniform.lean": "16a0323b2db71d34fb55290db9e6f80f1d4a16da306b053bce6e95417eb4f166",
   "Series.lean": "1bec29e90cd1fb1e8f67c26e9be61f6b3fd4c7696284361662e554d7b3edc75c",
@@ -377,6 +382,7 @@
   "SpinLow.lean": "9c7bee727ffe616273a832bd1a878cdd010f6243cf906dba1caaea196dbca61b",
   "SplitRow.lean": "f53b4ec40ec926426570d03093406b541b19005465fde62c190ab289986a67ed",
   "SquareBall.lean": "431174d6961e9d7346e7d2b51df573ecf9e14ff5b510fcff48edf959cc877469",
+  "StepCoefficients.lean": "df8787537bb5d21efcf7f5990cb0055fb5def11502d0023d3fa7274c80c58b39",
   "StepMatch.lean": "cfb08ad2d4597929c81e3660007f83db5f76ae3cf24a1a57bda5444b4b00948b",
   "StepPrice.lean": "e2f9c3390a7070dbb2b46bce2c1f0ab26f71ab048bbaa9f11f0ae6ff4b8c7bc1",
   "Stir.lean": "85ba45c2521df6c28e5d62cb16e1529ae73ec6b4a20511c956f8637cdfb955ce",
@@ -426,6 +432,7 @@
   "TwoSystems.lean": "575af0fbdbeeac94c620c7a4e714d24bc68a02bdcdfd5a18befd2dd15cd670d1",
   "Ultrametric.lean": "098d27c6880ec2606f463ce967124b7c6824310bf265246a5a5cf3b9110a892d",
   "UpperBound.lean": "988c5f9d01c3f8a9dc455ce65c393a4f501cc50b6de73de53bad8e65cede6c52",
+  "ValueFormula.lean": "76a76ee926341ffb4351ab5652f719ad5e521d07923749119a11921926825d6c",
   "Walk.lean": "129823986c1bd89f3bc879ade4087afc4c608bdf90d94bb76fbc46903a542e8a",
   "Wass.lean": "3ab9ac6c070d33dfa32b0d1008af5b1be295fd9b9cee517092b8201f9133335a",
   "WeakClock.lean": "cd044263ce76221cbb0fa3aaff2f112c9d122d4dc5f3f69564fdbc9b7e50aa96",
@@ -438,7 +445,7 @@
   "lake-manifest.json": "15f5fb3157e55e89b37c53dc058c18fb5ac56679e0ac623c47a3a21fb6b53f34",
   "lakefile.toml": "161b0fad8cc896161d3def4ff9a06e65004b9248fe7353b2ee3c1c05e8971efe",
   "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-  "modules.txt": "2769871b613e67665af8c50085705cb81e543972fc2ec2573e403c602a3ada0d"
+  "modules.txt": "fbc600efca7b38d47fa7d3219b1fed5033e3c709ad5d6165742e1ba4a72f6826"
  },
  "output": {
   "Triangle": "'Projection.Ordered.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
@@ -874,6 +881,13 @@
   "SequenceUniform": "'Projection.Teacher.limit_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.limit_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
   "BestRisk": "'Projection.Teacher.value_attained' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.risk_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.risk_all' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.risk_argmax' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
   "FreshScore": "'Projection.Teacher.newRow_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.newRow_average' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.fresh_average' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.fresh_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.best_scores' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
-  "HiddenRisk": "'Projection.Teacher.hidden_laws' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.hidden_fit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.hidden_fit_sure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.hidden_risk' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  "HiddenRisk": "'Projection.Teacher.hidden_laws' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.hidden_fit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.hidden_fit_sure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.hidden_risk' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "Congruence": "'Projection.Teacher.root_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.segment_compress' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.segment_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "ScheduleForm": "'Projection.Teacher.zero_primal' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "StepCoefficients": "'Projection.Teacher.Coefficients.matrix_integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.Coefficients.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "BackwardValue": "'Projection.Teacher.terminal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.Coefficients.reward_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.zero_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "Majorant": "'Projection.Teacher.majorant_BL' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.majorant_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "OverlapValue": "'Projection.Teacher.exists_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.feasible_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "ValueFormula": "'Projection.Teacher.value_formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.value_inf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Teacher.value_all' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
  }
 }
