@@ -112,6 +112,7 @@
   "FrameAction.lean": "3b16f7ba994049c9157da0b60a4223e0fbdd76519e2947d75e5c3752972274b4",
   "FrameBall.lean": "48379d1fd542614b33cd5a9d376bbdde79e03b9f3b74658e1f10781c4d1325b7",
   "FrameDiv.lean": "7bc8a1fa4b4c7305c6a4633c062d6cf6efd56fbb01a6b049813e8d0d75d72942",
+  "FrameExist.lean": "277e8f277266806134383d7e5ccf76be59faecdeffb8ab0348d824fb4b1b3e87",
   "FrameField.lean": "d2be609e9fd1c6a0a898d6685407a2208ec180845bcb60baa46b496cbe5967cd",
   "FrameHaar.lean": "078163da2265deb7002cc330ff0271558ff9aa8190d77d86ee69b6a3996bbb36",
   "FrameIntegral.lean": "db0fcca14694e6e201d2a9c64e7f82bcd4c1a7d5c637c4e17c19b48af363cc1f",
@@ -172,6 +173,7 @@
   "LevMeas.lean": "1f8a42b1228c250cd3f1cc950e5d8a7725fdab6e2e8183bf1440ffc43c846abc",
   "Limits.lean": "65cc0fef4093b6fd3d55037af0e2ed7a6c6d931a2f04b24641159437cad49532",
   "LinearGaussian.lean": "78a3d98d4e0a6e3a502394d7e4d651aa57a79377527724a0a9546b04cd214a35",
+  "LipLimit.lean": "5197dce35c37e53733c7d954392bb183dcdc23e0c9662f0f6f60cc6278da8019",
   "LogDet.lean": "f665cfee3e76ac4dd36eda7df0a7aa457a3973855ef3ba3681571004c964a906",
   "LogMean.lean": "5677313810aa48a8af7eadc2022bdbb4cc0b846e84af1bc399791a1454ba4fbd",
   "Loss.lean": "2781ea37cb99416955cb3053130bc9e39be3d6040f04322bc980355478d3971e",
@@ -185,6 +187,7 @@
   "MarchTrace.lean": "0c9047ffdb48eb5a63b9e35a1316522c66e4928bf8b6f2f70eb1a3519652fb7f",
   "MarkStep.lean": "3171e5a31a9d38115804217c5309bff5855dcaa487bcfa1e06fa4192af4af4e4",
   "Marked.lean": "e152adb0c695e23ee77b50a835c093e9600b2169ab020bb3092ba46b9907323d",
+  "MarkedFormula.lean": "ed8f8bc83a7c03793ea5fabc4a59233fd2d74b408e40eed4420913b7b9dfe67f",
   "MassLog.lean": "995b7f02ab4e0ffced93cb3dcb1a9fa21bbddc76d404aeed55b504f471350e77",
   "MassSquare.lean": "57e815c84beda45daae5f5aff694b104f6e79f343006acc94563d7bcfb77938e",
   "Matching.lean": "261ef90dea89539385f4e1340ff397055961d7a68f215e7d5692cba5c5f10113",
@@ -300,7 +303,9 @@
   "RowBlend.lean": "40c773ce76ac39a893c13f3e92c5627dfce9b24ce5df179a47d32809d3e84e5b",
   "RowCount.lean": "ccd8cac44a8d4329aa96bd5452e23584e0b0b7ceee812ba3202c5fb6a4141640",
   "RowCovariance.lean": "23ad0ae121c17fdd733899aa06b12fdd30cffe163fdbc80be13ff03477bed800",
+  "RowLimit.lean": "d6c4dcedca96b9994867f4676b9ef1a2ed2a329739a30b4e758a9c7857fe4923",
   "RowSteady.lean": "7b3b70cc5851e22bc134dc1002fe686a8c5fbe5ccfd09758389fcdf726cf5d94",
+  "RowSure.lean": "a9fbee7a111bbe4bc891e28fb4e5f29db0fdb9cbdd10815ea60e32d946463228",
   "RowTransfer.lean": "040e70270a6f3204dd6142235397e4493736246aae4f0eedc560e8cc7d4f9c85",
   "Rung.lean": "ccef5830ba9219b4a88435a730b7e8bb80cb5c4acd57674dcdaea884c9429ccc",
   "RungFree.lean": "03221c8dc55d1ed756c6b8fbebd4b6377706cebba8babbe290e0e459dae1051e",
@@ -350,6 +355,7 @@
   "SignTree.lean": "c5d080dc919403acfc5297bfd26efa81d215d672bf8f8141183a923aa7b47800",
   "SignTrial.lean": "de23bfa568ed23b03df130cebc8e8e93d317e0ecf26203b2427f5e0118dab072",
   "Skew.lean": "b352df55baf5bda737108433f3379a7586c69aed60409fd4e594c125e86a64b9",
+  "SmoothPot.lean": "0132b873031d5d949264af733c240e0299bb13cb5c4907fd8fa232784f6bff7f",
   "SoftCouple.lean": "f049be48bc84de1cb754c0c8fb4c48768a5f7cecffc493db9c9f66fce6925fc2",
   "SortPoints.lean": "37cccafd8dbf3aaf322cc3ac581004a96f4f83c454354f24f84023a4885c8e58",
   "SpinLow.lean": "9c7bee727ffe616273a832bd1a878cdd010f6243cf906dba1caaea196dbca61b",
@@ -411,7 +417,7 @@
   "lake-manifest.json": "15f5fb3157e55e89b37c53dc058c18fb5ac56679e0ac623c47a3a21fb6b53f34",
   "lakefile.toml": "161b0fad8cc896161d3def4ff9a06e65004b9248fe7353b2ee3c1c05e8971efe",
   "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-  "modules.txt": "1d36716b860e79127157ec263756ffa458f2f90f5ea93159baa087132f86f561"
+  "modules.txt": "6e6544114282e955e4a70bc78e92682ef3421fa1c7f59745f52521bebdb54179"
  },
  "output": {
   "Triangle": "'Projection.Ordered.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
@@ -820,6 +826,12 @@
   "RaiseLow": "'Projection.Gibbs.Floor.drag_lim' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Floor.dev_near' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Floor.raise_low' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
   "GainLow": "'Projection.Gibbs.cell_abs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Floor.gain_floor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Floor.gain_low' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
   "LevMeas": "'Projection.Gibbs.Stir.level_meas' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Floor.score_near' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Floor.score_gain' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
-  "LowerBound": "'Projection.Gibbs.Floor.quench_low' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.pressure_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  "LowerBound": "'Projection.Gibbs.Floor.quench_low' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.pressure_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "FrameExist": "'Projection.Rotation.exists_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.exists_state' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.state_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "SmoothPot": "'Projection.Gibbs.exists_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "RowLimit": "'Projection.Gibbs.sharp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "LipLimit": "'Projection.Gibbs.lip_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "RowSure": "'Projection.Gibbs.logpart_tails' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "MarkedFormula": "'Projection.Gibbs.pressure_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.pressure_sure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.formula_sure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.maximum_sure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.possible_laws_sure' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
  }
 }

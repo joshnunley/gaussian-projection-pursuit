@@ -405,3 +405,9 @@ RaiseLow.lean
 GainLow.lean
 LevMeas.lean
 LowerBound.lean
+FrameExist.lean
+SmoothPot.lean
+RowLimit.lean
+LipLimit.lean
+RowSure.lean
+MarkedFormula.lean

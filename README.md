@@ -2,7 +2,7 @@
 
 Lean companion for Joshua Nunley's paper, [Hexagon 2612.05214](https://hexagonmath.org/abs/2612.05214).
 
-**These are partial proofs.** Lean does not certify Theorem 1 of the paper, and every result that uses Theorem 1 inherits that gap. For smooth bounded potentials the upper and the lower bound in Theorem 1 are proved, for the means. General Lipschitz potentials and almost sure convergence are not. The [proof map](PROOFS.md) goes through the paper result by result and says what is proved in Lean, what is assumed there, and what rests on the written proof alone.
+**What is proved.** Lean certifies the limit in Theorem 1 of the paper, in mean and almost surely, and Theorem 7, with no unproved input. It does not certify the error bound for steps of equal length in Theorem 1, or Theorem 9 and what follows from it. The [proof map](PROOFS.md) goes through the paper result by result and says what is proved in Lean, what is assumed there, and what rests on the written proof alone.
 
 No file contains `sorry`, an added axiom or `native_decide`. Statements that Lean does not prove appear as hypotheses of the theorems that use them, so read the hypotheses along with the conclusion.
 
@@ -27,4 +27,4 @@ python3 verify.py
 
 ## Who wrote this
 
-OpenAI Codex (GPT-6) wrote the v1.0.0 modules and the marked pressure modules added after it. Claude (Anthropic) rebuilt those modules, wrote the proof map and the verification script, and wrote the modules listed in the map in the tables under "Arrays", "Perturbation", "Finite systems", "Interpolation", "Two leaves of the reweighted tree", "Upper bound", "Lower bound", "Theorem 7", "Costs" and "Trimming". No human has independently reviewed the Lean files. See the paper for the research contributions.
+OpenAI Codex (GPT-6) wrote the v1.0.0 modules and the marked pressure modules added after it. Claude (Anthropic) rebuilt those modules, wrote the proof map and the verification script, and wrote the modules listed in the map in the tables under "Arrays", "Perturbation", "Finite systems", "Interpolation", "Two leaves of the reweighted tree", "The formula", "Upper bound", "Lower bound", "Theorem 7", "Costs" and "Trimming". No human has independently reviewed the Lean files. See the paper for the research contributions.

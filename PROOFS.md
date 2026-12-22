@@ -6,15 +6,15 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 
 | Result in the paper | Proved in Lean | Not proved in Lean |
 |---|---|---|
-| **Theorem 1**, marked pressure formula | Both bounds for the mean log normalizer, for smooth bounded potentials and independent marks. See [Upper bound](#upper-bound) and [Lower bound](#lower-bound). Separately, a comparison with inputs as hypotheses: convergence in mean and almost surely follows from the inputs listed below | The statement of the theorem itself: general numbers of rows in the lower bound, Lipschitz potentials, and almost sure convergence. **Theorem 1 is not certified** |
+| **Theorem 1**, marked pressure formula | The limit, in mean and almost surely, with no unproved input: independent marks with any law, bounded potentials that are Lipschitz in the scores, row counts proportional to the dimension, and at least one fitted score. See [The formula](#the-formula) | The last sentence of the statement: the bound $\alpha rL^2/(2J)$ for steps of equal length |
 | **Lemma 2**, matrix support | The inverse price equations, the sign for two inverse pairs, the reverse equations and the cost identity. The supporting pair of every step path. The bound for a linear field on a frame, with its limit in the form of the paper, uniformly over the trees | The finite spin minimization and its duality |
 | **Lemma 3**, synchronized arrays | Positivity and ultrametricity from the Ghirlanda–Guerra identities. Subsequential limits of overlap arrays are synchronized when the identities hold up to errors that tend to zero. Convergence under refinement. For every sequence of finite systems with bounded row changes and a base energy on a marked tree, the perturbed systems have synchronized limits along a common subsequence, for almost every choice of amplitudes. The interpolated systems of Section 3 are of this form | Nothing that the two bounds need |
-| **Lemma 4**, observation response | The comparison of one row with its version on the tree, for tests with any number of replicas, and its limit for the systems of Section 3. Replica identities with shared disorder, the change of measure on finite cascades, and the response from the one-row and two-row tests | Nothing for smooth potentials. The lower bound uses the increment of a row in the form `Scene.row_free` in [Scene](lean/Scene.lean) and its limit |
-| **Lemma 5**, tangent equation | The horizontal integration by parts on the frame, the limiting stationarity identity for the systems of Section 3, and the price of the limit path | Nothing for smooth potentials |
-| **Lemma 6**, increment on a frame | The change of the mean log normalizer from dimension $N$ to $N+1$ with explicit errors, and its limit along the systems of Section 3, which is at least $A(q)$ for the limit path $q$. See [Lower bound](#lower-bound) | Nothing for smooth potentials |
-| **Theorem 7**, feasible laws | The whole theorem, in the form of the paper, given Theorem 1: almost surely the possible weak limits are exactly the laws with $I_{S,K}(\nu)\le V(S,K)$ for every schedule and compatible price, and each is approached along the full sequence. See [Theorem 7](#theorem-7) | Theorem 1 |
+| **Lemma 4**, observation response | The comparison of one row with its version on the tree, for tests with any number of replicas, and its limit for the systems of Section 3. Replica identities with shared disorder, the change of measure on finite cascades, and the response from the one-row and two-row tests | Nothing that the proof needs. Theorem 1 uses it for smooth potentials only. The lower bound uses the increment of a row in the form `Scene.row_free` in [Scene](lean/Scene.lean) and its limit |
+| **Lemma 5**, tangent equation | The horizontal integration by parts on the frame, the limiting stationarity identity for the systems of Section 3, and the price of the limit path | Nothing that the proof needs |
+| **Lemma 6**, increment on a frame | The change of the mean log normalizer from dimension $N$ to $N+1$ with explicit errors, and its limit along the systems of Section 3, which is at least $A(q)$ for the limit path $q$. See [Lower bound](#lower-bound) | Nothing that the proof needs |
+| **Theorem 7**, feasible laws | The whole theorem, in the form of the paper, with no unproved input: almost surely the possible weak limits are exactly the laws with $I_{S,K}(\nu)\le V(S,K)$ for every schedule and compatible price, and each is approached along the full sequence. See [Theorem 7](#theorem-7) | Nothing |
 | **Lemma 8**, trimming | The whole lemma, with no unproved input. See [Trimming](#trimming) | Nothing |
-| Equations (18), (19), (21), (22), costs and cooling | The transport cost of a schedule with a compatible price, the tests (21) for one pair, the control formula (22), and convergence of the largest average to it, given Theorem 1. See [Costs](#costs) | Theorem 1 |
+| Equations (18), (19), (21), (22), costs and cooling | The transport cost of a schedule with a compatible price, the tests (21) for one pair, the control formula (22), and convergence of the largest average to it, with no unproved input. See [Costs](#costs) | Nothing |
 | Equation (20), lost second moments | The whole statement and the lower semicontinuity that follows it, for continuous schedules converging pointwise and any continuous nondecreasing positive price, with no unproved input. See [Costs](#costs) | Nothing. A process is part of the data for a general continuous schedule. Its existence is proved for piecewise linear schedules |
 | Equation (23), cost of the frame | The form with a log determinant for each jump | The form with integrals along the segments |
 | **Theorem 9**, empirical risk | Nothing specific | Written |
@@ -22,7 +22,30 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 
 ## Theorem 1
 
-Start at [Compose](lean/Compose.lean), `Projection.Pressure.pressure_reduction`. For real random variables $F_n$ it assumes exponential concentration about the means and, for every tolerance, a `Smooth` certificate for a nearby sequence. It concludes convergence of the means and almost sure convergence. A certificate has three parts.
+### The formula
+
+[MarkedFormula](lean/MarkedFormula.lean) has the theorem. Let $F(y,x)$ be jointly measurable, bounded by $B$, and $L$-Lipschitz in $x\in\mathbb R^r$ with $r\ge1$. Let the marks be independent with any law $\nu$ on any measurable space, independent of a Gaussian matrix with $n_k$ rows in dimension $d_k$, and let $n_k/d_k\to\alpha$. The frames have any rotation invariant probability laws, and there is only one in each dimension.
+
+| Theorem | Conclusion |
+|---|---|
+| `pressure_mean` | If $d_k\to\infty$, then $\mathbb E\log Z_k/d_k\to\inf_q\{A(q)+\alpha\Phi(q)\}$ |
+| `pressure_sure` | If $d_k\ge ck$ for large $k$ with some $c>0$, then $\log Z_k/d_k$ has the same limit almost surely, for any joint law of the systems of different sizes |
+| `formula_sure` | The second statement for marks in a finite-dimensional space and tests that are Lipschitz in both arguments, which is what Theorem 7 uses |
+
+There is no unproved input. The infimum is over the step paths of the paper, `Law.Path`, with last value below $I$. $\Phi$ is the recursion `Law.chain` averaged over the marks. The proof goes through the two bounds below.
+
+| Step | File |
+|---|---|
+| Existence of the invariant law on frames, and uniqueness of the state behind it | [FrameExist](lean/FrameExist.lean) |
+| A bounded potential that is Lipschitz in the scores is within $\delta$ of one with three bounded derivatives, uniformly over the marks | [SmoothPot](lean/SmoothPot.lean) |
+| Any dimensions and row counts in place of $\lfloor\alpha N\rfloor$ rows in dimension $N$ | [RowLimit](lean/RowLimit.lean) |
+| Lipschitz potentials | [LipLimit](lean/LipLimit.lean) |
+| Exponential concentration of $\log Z$ about its mean over rows and marks | [RowSure](lean/RowSure.lean), with [RowSteady](lean/RowSteady.lean) |
+| The theorem, and Theorem 7 and (22) without a hypothesis | [MarkedFormula](lean/MarkedFormula.lean) |
+
+### An earlier reduction
+
+This part was written before the proof above, which does not use it. Start at [Compose](lean/Compose.lean), `Projection.Pressure.pressure_reduction`. For real random variables $F_n$ it assumes exponential concentration about the means and, for every tolerance, a `Smooth` certificate for a nearby sequence. It concludes convergence of the means and almost sure convergence. A certificate has three parts.
 
 | Part | Content | What the paper supplies in writing |
 |---|---|---|
@@ -31,6 +54,8 @@ Start at [Compose](lean/Compose.lean), `Projection.Pressure.pressure_reduction`.
 | `Trial` in [Endpoints](lean/Endpoints.lean) | Grid minimizers, inverse pairs, endpoint estimates, the interpolation identity | Existence of the minimizers, the derivative of the random pressure, and the linear field bound |
 
 No theorem here constructs a certificate for the frame model.
+
+### Ingredients
 
 **Arrays.** [ClockArray](lean/ClockArray.lean), `Old.synchronized`, takes the scalar identities, positivity of the scalar powers and ultrametricity of the scalar probes. It puts all overlap blocks on one uniform clock. [ColorBridge](lean/ColorBridge.lean) builds that clock from finite cascades. The Poisson input is [Rank.Source](lean/RankProduct.lean), a law on strictly ordered marked points with Poisson counts. `Rank.source` in [RankSource](lean/RankSource.lean) proves that it exists for every parameter $s>0$.
 
@@ -155,7 +180,7 @@ There is no unproved input. The path and its cost are those of `Law.Path`, and t
 
 $$\tfrac1N\,\mathbb E\log Z_N\ge I-\varepsilon .$$
 
-There is no unproved input. The number of fitted scores is at least one. Together with the upper bound this gives the limit of the means for these numbers of rows.
+There is no unproved input. The number of fitted scores is at least one.
 
 The proof differs from the paper in two places. The number of rows is interpolated linearly between whole numbers, where the paper averages over a shift. The trees are fixed while the dimension grows, and the dimensions with a small increment are chosen after the tree.
 
@@ -193,21 +218,21 @@ The proof differs from the paper in two places. The number of rows is interpolat
 
 ## Theorem 7
 
-[Costform](lean/Costform.lean), `possible_laws_cost`, is the theorem as the paper states it. [Marked](lean/Marked.lean), `possible_laws_marked`, is the first half of the proof, with the maximum tests in place of the price inequalities.
+`possible_laws_sure` in [MarkedFormula](lean/MarkedFormula.lean) is the theorem as the paper states it, with no unproved input. It combines `formula_sure`, which is Theorem 1, with `possible_laws_cost` in [Costform](lean/Costform.lean). [Marked](lean/Marked.lean), `possible_laws_marked`, is the first half of the proof, with the maximum tests in place of the price inequalities.
 
-The setting is that of the paper: an $n\times d$ matrix with independent standard normal entries, $n/d\to\alpha\in(0,\infty)$, marks $\theta_i$, and a rotation invariant law on orthonormal frames. The one hypothesis that is not proved is `formula_holds`. It says that for every bounded Lipschitz $H$, almost surely,
+The setting is that of the paper: an $n\times d$ matrix with independent standard normal entries, $n/d\to\alpha\in(0,\infty)$, independent marks $\theta_i$ with law $\rho$ in a finite-dimensional space, and a rotation invariant law on orthonormal frames. The number of rows grows at least linearly in the index, and there is at least one fitted score.
 
-$$\tfrac1d\log Z\to\inf_q\{A(q)+\alpha\Phi(q)\},$$
+`possible_laws_cost` and `possible_laws_marked` have a hypothesis `formula_holds` in place of the law of the marks. It says that for every bounded Lipschitz $H$, almost surely,
 
-which is Theorem 1. Step paths and $A$ are defined in the same file, with the formulas of the paper. $\Phi$ is `value` in [Recur](lean/Recur.lean).
+$$\tfrac1d\log Z\to\inf_q\{A(q)+\alpha\Phi(q)\}.$$
+
+Step paths and $A$ are defined in [Marked](lean/Marked.lean), with the formulas of the paper. $\Phi$ is `value` in [Recur](lean/Recur.lean).
 
 The conclusion is one event of probability one on which, for all laws $\nu$ on marks and scores at once, these are equivalent:
 
 1. $I_{S,K}(\nu)\le V(S,K)$ for every piecewise linear schedule $S$ and every compatible price $K$;
 2. some frames have joint empirical laws converging weakly to $\nu$ along the full sequence;
 3. some frames have joint empirical laws converging weakly to $\nu$ along a subsequence.
-
-No assumption on the law of the marks appears, because it enters only through `formula_holds`.
 
 Write $P(H)$ for the limit divided by $\alpha$, and $G(H)=\lim_{t\to\infty}P(tH)/t$. In `possible_laws_marked` the first condition is $\nu(H)\le G(H)$ for every bounded Lipschitz $H$. The steps of that half are these.
 
@@ -231,15 +256,15 @@ Write $P(H)$ for the limit divided by $\alpha$, and $G(H)=\lim_{t\to\infty}P(tH)
 
 | Result in the paper | Theorem |
 |---|---|
-| Theorem 7 | `possible_laws_cost` in [Costform](lean/Costform.lean) |
+| Theorem 7 | `possible_laws_sure` in [MarkedFormula](lean/MarkedFormula.lean) |
 | (20), lost second moments along converging schedules | `least_lost` in [Lost](lean/Lost.lean) |
 | Lower semicontinuity of $I_{S,K}$ along converging schedules, with no condition on second moments | `least_lsc` in [Lost](lean/Lost.lean) |
 | The same two facts for the costs in Theorem 7 | `System.least_lost` and `System.least_lsc` in [Polygon](lean/Polygon.lean) |
 | (21), the tests for one schedule and price, at any cost $b\ge0$ | `System.single_law` in [Costform](lean/Costform.lean) |
 | (22), $G(H)$ as an infimum over schedules and prices | `zero_temperature` in [Costform](lean/Costform.lean) |
-| $G(H)$ is the almost sure limit of the largest average over frames | `maximum_formula` in [Costform](lean/Costform.lean) |
+| $G(H)$ is the almost sure limit of the largest average over frames | `maximum_sure` in [MarkedFormula](lean/MarkedFormula.lean) |
 
-`maximum_formula` and `possible_laws_cost` have the hypothesis `formula_holds`. `zero_temperature` needs only the order properties of $P$ that follow from it. `System.single_law`, `least_lost` and `least_lsc` have no unproved input.
+None of these has an unproved input. `zero_temperature` has as a hypothesis the order properties of $P$, which follow from Theorem 1 by `row_regular` in [Costform](lean/Costform.lean).
 
 Equation (20) uses a second set of definitions, in [Flow](lean/Flow.lean). A `Clock` is a continuous nondecreasing matrix schedule on $[0,1]$ that ends at $I$ and may start at any $F\succeq0$. A `Price` is a continuous nondecreasing path of positive definite matrices, with no link to the schedule. A `Flow` is a process for a clock, with initial value of covariance $F$. The schedules in (20) need to converge only at each time, and the matrix $E$ need not be assumed positive. [Polygon](lean/Polygon.lean) shows that both sets of definitions give the same least cost for a piecewise linear schedule with a compatible price.
 
