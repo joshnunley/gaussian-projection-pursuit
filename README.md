@@ -1,22 +1,30 @@
 # Gaussian projection pursuit with several fitted scores
 
-Verification companion for Joshua Nunley’s paper. These are **partial Lean proofs** in the order used in the paper. Start with the [proof map](PROOFS.md) to see the exact inputs. No simulation, numerical solver or external certificate is used. Python checks the inventory and terminal reports. A source replay invokes Lean itself.
+Lean companion for Joshua Nunley's paper, [Hexagon 2612.05214](https://hexagonmath.org/abs/2612.05214).
+
+**These are partial proofs.** Lean does not certify Theorem 1 of the paper, and every result that uses Theorem 1 inherits that gap. The [proof map](PROOFS.md) goes through the paper result by result and says what is proved in Lean, what is assumed there, and what rests on the written proof alone.
+
+No file contains `sorry`, an added axiom or `native_decide`. Statements that Lean does not prove appear as hypotheses of the theorems that use them, so read the hypotheses along with the conclusion.
 
 ## Build
 
-Use Python 3, Bash, Git and elan with Lean 4.33.1. In a clean checkout run
+You need Git, Python 3.8 or later and [elan](https://github.com/leanprover/elan). The toolchain is Lean 4.33.1 with Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`.
 
 ```sh
 cd lean
-lake update
 lake exe cache get
 cd ..
 python3 verify.py
 ```
 
-The [Lake file](lean/lakefile.toml) pins Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. A cached checkout with this revision and built dependencies can instead supply the absolute directory named by `MATHLIB_PACKAGES`. The optional `LEAN_BIN` selects a matching compiler. The build uses a new temporary output directory, treats warnings as errors and checks 34 named reports in 16 files. The only permitted reported dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+[verify.py](verify.py) compiles every module in a new temporary directory with warnings treated as errors. It then checks that each `#print axioms` report names only `propext`, `Classical.choice` and `Quot.sound`. Use `--jobs N` to choose how many modules compile at once. A shared Lake packages directory can be given as `MATHLIB_PACKAGES`, and `LEAN_BIN` can name the compiler.
 
-For a quick inspection without the toolchain run `python3 verify.py records`. This checks the source inventory and [record](evidence/clean.log). It separately rejects an unexpected axiom, a changed declaration and an empty report. The record check cannot replace compilation. Compare the checkout against the intended commit before relying on its contents.
+`python3 verify.py records` compares the files with the [recorded build](evidence/build.json) and compiles nothing.
 
-OpenAI Codex (GPT-6) developed these files and the automated checks. See the paper for research contributions. No author declaration or independent human review is implied.
+## Versions
 
+[v1.0.0](https://github.com/joshnunley/gaussian-projection-pursuit/tree/v1.0.0) is the companion cited by version 1 of the paper. Its sixteen Lean modules are unchanged here.
+
+## Who wrote this
+
+OpenAI Codex (GPT-6) wrote the v1.0.0 modules and the marked pressure modules added after it. Claude (Anthropic) rebuilt those modules, wrote the proof map and the verification script, and wrote the modules listed in the map under "Laws and their costs". No human has independently reviewed the Lean files. See the paper for the research contributions.
