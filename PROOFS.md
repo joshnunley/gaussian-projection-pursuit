@@ -31,6 +31,7 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 | `pressure_mean` | If $d_k\to\infty$, then $\mathbb E\log Z_k/d_k\to\inf_q\{A(q)+\alpha\Phi(q)\}$ |
 | `pressure_sure` | If $d_k\ge ck$ for large $k$ with some $c>0$, then $\log Z_k/d_k$ has the same limit almost surely, for any joint law of the systems of different sizes |
 | `formula_sure` | The second statement for marks in a finite-dimensional space and tests that are Lipschitz in both arguments, which is what Theorem 7 uses |
+| `formula_plain`, in [NoMarks](lean/NoMarks.lean) | The same for rows without marks, for any number of fitted scores, zero included |
 
 There is no unproved input. The infimum is over the step paths of the paper, `Law.Path`, with last value below $I$. $\Phi$ is the recursion `Law.chain` averaged over the marks. The proof goes through the two bounds below.
 

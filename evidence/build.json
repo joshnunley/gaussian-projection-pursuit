@@ -195,6 +195,7 @@
   "Mute.lean": "2b0836edff203f19e82eb2e7b385ed5b1d1e4195366bf8dbc0ec09532f2e058e",
   "Net.lean": "5510ceb913291abb1203dad978f2751ab29a37ceb5f8dd0f5bd846b52fba4210",
   "NewReplica.lean": "30233be3670cb1b18217ad5a96731919bca23173e2255b9e420963359c67402c",
+  "NoMarks.lean": "dc49de9917a819a428c7edb7e4afe71abd39e970da58edeb54710a46891d6975",
   "OneMore.lean": "4c6c81c1ffce59003dac820d6ce60c9ac990d9282862e80c8c9e20c43cc8d0b7",
   "OneSorter.lean": "c39e2f4967abd65211c0a833156aa464fc178ad0cff5bdeee825c726c0c56b5e",
   "OneTree.lean": "d19db6da84e02579ea26910b0bafe3637c52c465482e44e733ad969d8c37a19e",
@@ -417,7 +418,7 @@
   "lake-manifest.json": "15f5fb3157e55e89b37c53dc058c18fb5ac56679e0ac623c47a3a21fb6b53f34",
   "lakefile.toml": "161b0fad8cc896161d3def4ff9a06e65004b9248fe7353b2ee3c1c05e8971efe",
   "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-  "modules.txt": "6e6544114282e955e4a70bc78e92682ef3421fa1c7f59745f52521bebdb54179"
+  "modules.txt": "8028500f6f0b4d23d697a1d0f2825b24d10933c2094c43e9fac51312024c30dc"
  },
  "output": {
   "Triangle": "'Projection.Ordered.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
@@ -832,6 +833,7 @@
   "RowLimit": "'Projection.Gibbs.sharp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
   "LipLimit": "'Projection.Gibbs.lip_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
   "RowSure": "'Projection.Gibbs.logpart_tails' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
-  "MarkedFormula": "'Projection.Gibbs.pressure_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.pressure_sure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.formula_sure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.maximum_sure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.possible_laws_sure' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  "MarkedFormula": "'Projection.Gibbs.pressure_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.pressure_sure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.formula_sure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.maximum_sure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.possible_laws_sure' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "NoMarks": "'Projection.Law.formula_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.formula_plain' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
  }
 }
