@@ -17,7 +17,8 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 | Equations (18), (19), (21), (22), costs and cooling | The transport cost of a schedule with a compatible price, the tests (21) for one pair, the control formula (22), and convergence of the largest average to it, with no unproved input. See [Costs](#costs) | Nothing |
 | Equation (20), lost second moments | The whole statement and the lower semicontinuity that follows it, for continuous schedules converging pointwise and any continuous nondecreasing positive price, with no unproved input. See [Costs](#costs) | Nothing. A process is part of the data for a general continuous schedule. Its existence is proved for piecewise linear schedules |
 | Equation (23), cost of the frame | The form with a log determinant for each jump | The form with integrals along the segments |
-| **Theorem 9**, empirical risk | Nothing specific | Written |
+| **Theorem 9**, empirical risk | The whole theorem, with no unproved input: the possible laws of labels and fitted scores, with free, fixed and convergent overlaps, a fit that sees only labels and data, equation (24), and the limits of the overlaps and of the score at a new observation. See [Theorem 9](#theorem-9) | Nothing in the statement. The remarks after it, on auxiliary parameters and on convergence in probability with two moments, are written |
+| Equation (25), and the example of a nonconvex set of laws | Nothing specific | Written |
 | **Corollary 10**, unbounded labels | Clipping, tail limits and the transfer through suprema and infima | Instantiation with the models of the paper |
 
 ## Theorem 1
@@ -314,6 +315,39 @@ The proof has these parts.
 | A frame chosen from the kept rows is independent of the deleted ones | [TrimSelect](lean/TrimSelect.lean), [TrimRefit](lean/TrimRefit.lean) |
 | Energy of the marks on the deleted rows, and concentration of the error at rate $n$ | [TrimTail](lean/TrimTail.lean) |
 | Gaussian concentration of Lipschitz functions, with variance proxy $\pi^2L^2/4$ | [GaussConc](lean/GaussConc.lean) |
+
+## Theorem 9
+
+[HiddenRisk](lean/HiddenRisk.lean) states the theorem for the model of the paper, with no unproved input.
+
+The rows $x_i$ are independent standard Gaussian vectors in dimension $d$, $n/d\to\alpha\in(0,\infty)$, and $u^2=1/\alpha$. For each size there is a frame $W_*$ of $k$ hidden directions, called `W₀`. The labels are $y_i=\phi(W_*^\top x_i,\epsilon_i)$ with a jointly measurable $\phi$ and independent noise of any law $\eta$ on any measurable space. They take values in a finite-dimensional space, and $\mathbb E|Y|^4<\infty$. The number of rows grows at least linearly in the index, there is at least one fitted score, and $k+r\le d$, so that frames with every overlap exist. Nothing is assumed about how the data of different sizes are coupled.
+
+`Feasible Z u` is the set $\mathcal H$ of laws of $(G,Y,Z)$, defined by the price inequalities of Theorem 7 with the mark $(G,Y)$. `merge R ξ` is the law $\xi_R$ of $(Y,R^\top G+(I-R^\top R)^{1/2}Z)$, and `overlaps k r` is $\mathcal R$.
+
+| Theorem | Conclusion |
+|---|---|
+| `hidden_laws` | Part 1. Almost surely, for all laws $\nu$ at once: $\nu=\xi_R$ for some $R\in\mathcal R$ and $\xi\in\mathcal H$ if and only if $\nu$ is a weak limit of labels and scores along a subsequence, and then it is approached along the full sequence in $W_2$. The same at each fixed $R$, for frames with $W_*^\top W=R$ and for frames with $W_*^\top W\to R$ |
+| `hidden_fit`, `hidden_fit_sure` | For a prescribed law, a measurable rule picks a frame from the labels and the matrix alone. For every law of part 1 its fits converge in $W_2$ almost surely |
+| `hidden_risk` | Part 2. Almost surely, for all continuous $h$ with $-c(1+\lvert y\rvert^2+\lVert z\rVert^2)\le h(y,z)\le c$ at once, the conclusions in the structure `BestScores` of [FreshScore](lean/FreshScore.lean) |
+
+`BestScores` has these parts: the value $v_h(R)$ is an attained maximum over $\mathcal H$; $v_h$ is continuous; the best average score with overlap $R$ is attained; it converges to $v_h(R)$ uniformly in $R$, which is equation (24); the best average score over all frames converges to $\max_Rv_h(R)$; every limit point $R$ of the overlaps of asymptotic maximizers maximizes $v_h$; and along such a subsequence the mean score at a new observation tends to $\mathbb E\,h(Y,R^\top G+(I-R^\top R)^{1/2}Z_0)$ with an independent $Z_0\sim N(0,I_r)$.
+
+| Step | File |
+|---|---|
+| A frame splits into its overlap and a residual frame, also when $I-R^\top R$ is singular | [Overlap](lean/Overlap.lean) |
+| Hidden scores and labels are marks, independent of a Gaussian matrix with $k$ fewer columns | [TeacherLaw](lean/TeacherLaw.lean) |
+| Averages of a function with a finite second moment converge completely | [FourthMoment](lean/FourthMoment.lean), [CompleteAverage](lean/CompleteAverage.lean) |
+| Convergence in $W_2$ is weak convergence with second moments | [WeakMoment](lean/WeakMoment.lean) |
+| From independent sizes to every coupling, by the second Borel–Cantelli lemma | [FreeCoupling](lean/FreeCoupling.lean) |
+| The empirical laws of the marks converge in $W_2$ | [SureMarks](lean/SureMarks.lean) |
+| Laws with bounded second moments are relatively compact, and contain all empirical laws at large sizes | [SquareBall](lean/SquareBall.lean) |
+| Each law of Theorem 7 is approached in $W_2$, by Lemma 8 at fixed marks, and a measurable fit | [QuadFit](lean/QuadFit.lean) |
+| All of them on one event, by a countable dense set | [AllFit](lean/AllFit.lean) |
+| $\xi_R$ depends continuously on $R$ and $\xi$, weakly and with second moments | [OverlapLaw](lean/OverlapLaw.lean) |
+| Part 1 on the event of `AllFit` | [LabelLaws](lean/LabelLaws.lean) |
+| Uniform convergence from convergence along sequences | [SequenceUniform](lean/SequenceUniform.lean) |
+| Equation (24), the maximum over all frames, and the limits of the overlaps | [BestRisk](lean/BestRisk.lean) |
+| The score at a new observation | [FreshScore](lean/FreshScore.lean) |
 
 ## Corollary 10
 
