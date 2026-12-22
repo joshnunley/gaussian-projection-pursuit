@@ -214,3 +214,15 @@ TrimRefit.lean
 TrimTail.lean
 Trimming.lean
 TrimFrames.lean
+Net.lean
+Cones.lean
+LogMean.lean
+Approach.lean
+OpBound.lean
+FrameBall.lean
+Avg.lean
+Recur.lean
+Limits.lean
+OpSure.lean
+Feasible.lean
+Marked.lean

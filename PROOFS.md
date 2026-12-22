@@ -12,9 +12,9 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 | **Lemma 4**, observation response | Replica identities with shared disorder, the change of measure on finite cascades, and the response from the one-row and two-row tests | The Gaussian encodings of the actual system, existence of the ranked Poisson process, and the limit of the two-path recursion |
 | **Lemma 5**, tangent equation | The horizontal integration by parts on the frame, and the price from the three-replica identity | The limiting stationarity identity for the random Hamiltonian |
 | **Lemma 6**, increment on a frame | Nothing specific | Written |
-| **Theorem 7**, feasible laws | Approximation of a prescribed vector by gradients at finite temperature | The rest is written |
+| **Theorem 7**, feasible laws | Given Theorem 1: almost surely the possible weak limits are exactly the laws that pass the maximum tests, and each is approached along the full sequence. See [Theorem 7](#theorem-7) | Theorem 1 itself, and that the maximum tests are the price inequalities, which is (21) with (22) |
 | **Lemma 8**, trimming | The whole lemma, with no unproved input. See [Laws and their costs](#laws-and-their-costs) | Nothing |
-| Equations (17)–(23), costs and cooling | Nothing yet | Written |
+| Equations (18)–(23), costs and cooling | Existence of the value at zero temperature, and that it bounds the averages over all frames | The transport cost, (20), (21), and the control formula (22) |
 | **Theorem 9**, empirical risk | Nothing specific | Written |
 | **Corollary 10**, unbounded labels | Clipping, tail limits and the transfer through suprema and infima | Instantiation with the models of the paper |
 
@@ -42,7 +42,33 @@ No theorem here constructs a certificate for the frame model.
 
 ## Theorem 7
 
-[Gradient](lean/Gradient.lean), `test_vector`, takes a differentiable convex function on a finite-dimensional space that vanishes at zero. If its limit along every ray dominates a linear functional, that functional lies in the closure of the gradients. The paper applies it to the log integral as a function of the coefficients of the test functions.
+[Marked](lean/Marked.lean), `possible_laws_marked`, is the theorem with the maximum tests in place of the price inequalities.
+
+The setting is that of the paper: an $n\times d$ matrix with independent standard normal entries, $n/d\to\alpha\in(0,\infty)$, marks $\theta_i$, and a rotation invariant law on orthonormal frames. The one hypothesis that is not proved is `formula_holds`. It says that for every bounded Lipschitz $H$, almost surely,
+
+$$\tfrac1d\log Z\to\inf_q\{A(q)+\alpha\Phi(q)\},$$
+
+which is Theorem 1. Step paths and $A$ are defined in the same file, with the formulas of the paper. $\Phi$ is `value` in [Recur](lean/Recur.lean).
+
+Write $P(H)$ for the limit divided by $\alpha$, and $G(H)=\lim_{t\to\infty}P(tH)/t$. The conclusion is one event of probability one on which, for all laws $\nu$ on marks and scores at once, these are equivalent:
+
+1. $\nu(H)\le G(H)$ for every bounded Lipschitz $H$;
+2. some frames have joint empirical laws converging weakly to $\nu$ along the full sequence;
+3. some frames have joint empirical laws converging weakly to $\nu$ along a subsequence.
+
+The paper states the tests as $I_{S,K}(\nu)\le V(S,K)$. Passing from one form to the other uses (21) and (22), which Lean does not prove. No assumption on the law of the marks appears, because it enters only through `formula_holds`.
+
+| Step | File |
+|---|---|
+| Logarithmic means, the recursion over steps, and its curvature bound | [LogMean](lean/LogMean.lean) |
+| The recursion averaged over marks, and the curvature of the infimum over paths | [Recur](lean/Recur.lean) |
+| A countable family of tests that decides weak convergence, with approximation from below | [Cones](lean/Cones.lean) |
+| Size of a net, and a lower bound for the mass of a ball of frames | [Net](lean/Net.lean), [FrameBall](lean/FrameBall.lean) |
+| The operator bound for the Gaussian matrix, almost surely from some size on | [OpBound](lean/OpBound.lean), [OpSure](lean/OpSure.lean) |
+| Averages are Lipschitz in the frame, and the largest one is close to the log integral at low temperature | [Avg](lean/Avg.lean) |
+| Order, growth along rays and the value at zero temperature, for any limit of the log integrals | [Limits](lean/Limits.lean) |
+| Differentiability from the curvature bound, the penalized tilt, and concentration under it | [Approach](lean/Approach.lean), with `test_vector` from [Gradient](lean/Gradient.lean) |
+| The equivalence, for any variational formula of this kind | [Feasible](lean/Feasible.lean) |
 
 ## Laws and their costs
 
