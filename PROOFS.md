@@ -8,7 +8,7 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 |---|---|---|
 | **Theorem 1**, marked pressure formula | The final comparison: convergence in mean and almost surely follows from the inputs listed below | Those inputs, for the actual random frames. **Theorem 1 is not certified** |
 | **Lemma 2**, matrix support | The inverse price equations, the sign for two inverse pairs, the reverse equations and the cost identity | The finite spin minimization and its duality |
-| **Lemma 3**, synchronized arrays | Positivity and ultrametricity from the Ghirlanda–Guerra identities. Subsequential limits of overlap arrays are synchronized when the identities hold up to errors that tend to zero. Convergence under refinement | The perturbation, and the identities up to vanishing errors for the actual arrays |
+| **Lemma 3**, synchronized arrays | Positivity and ultrametricity from the Ghirlanda–Guerra identities. Subsequential limits of overlap arrays are synchronized when the identities hold up to errors that tend to zero. Convergence under refinement. The identity for one Gaussian perturbation with an explicit error, and the effect of any leaf energy on the masses of a random tree | The estimates for the actual finite systems, and the choice of a common subsequence |
 | **Lemma 4**, observation response | Replica identities with shared disorder, the change of measure on finite cascades, and the response from the one-row and two-row tests | The Gaussian encodings of the actual system, and the limit of the two-path recursion |
 | **Lemma 5**, tangent equation | The horizontal integration by parts on the frame, and the price from the three-replica identity | The limiting stationarity identity for the random Hamiltonian |
 | **Lemma 6**, increment on a frame | Nothing specific | Written |
@@ -46,7 +46,21 @@ The input of `Old.synchronized` comes from these steps. The hypotheses are colle
 | Compactness, and the passage from vanishing errors to exact identities | `compact` and `Sync.limit` in [BulkLimit](lean/BulkLimit.lean) |
 | The Poisson process: a bounded solution of the renewal equation, arrival times, joint law of the counts | [Renewal](lean/Renewal.lean), [Arrival](lean/Arrival.lean), [Counts](lean/Counts.lean), [PoissonExist](lean/PoissonExist.lean) |
 
-It is not yet proved that the perturbed finite systems satisfy the hypotheses of `Sync.limit`.
+**Perturbation.** These modules prepare the hypotheses of `Sync.limit` for finite systems. They are in the namespace `Projection.Gibbs`.
+
+| Step | File |
+|---|---|
+| Gaussian integration by parts for averages with a random density. A Gaussian field is described by its shifts, and the direction may depend on the replicas | [Skew](lean/Skew.lean) |
+| The same for $n$ replicas from one Gibbs measure, with an energy that depends smoothly on the field | `Energy.replica_parts` in [Replicas](lean/Replicas.lean), with [Energy](lean/Energy.lean) |
+| The mean of a linear term is close to its disorder average, on average over its strength in $[1,2]$ | `Calm.drift_le` in [Thermostat](lean/Thermostat.lean), with [Thermal](lean/Thermal.lean) and [Fluct](lean/Fluct.lean) |
+| The Ghirlanda–Guerra identity for one kernel, with its error bounded by that distance | `Probe.gap_le` in [Probe](lean/Probe.lean) |
+| Constructions of such fields: products, countable copies, and marks on a Poisson process | [FieldMake](lean/FieldMake.lean), [FieldCloud](lean/FieldCloud.lean) |
+| A random tree with marks at every level, which carries any measurable leaf energy bounded by a sum of functions of the marks with all exponential moments | `Bush.exists_bush` in [Bush](lean/Bush.lean) |
+| The common depth of two leaves drawn from the masses is a uniform variable rounded down to the grid | `Bush.depth_law` in [BushLaw](lean/BushLaw.lean) |
+| The reweighted masses are, after relabelling, masses with the original law times the exponential of the value at the root | `Bush.sway` in [Sway](lean/Sway.lean) |
+| The mean of the log normalizer, its mean distance from the value at the root, and the unchanged law of the common depth | `Bush.press_mean`, `Bush.press_dist` and `Bush.tilted_depth` in [SwayMean](lean/SwayMean.lean) |
+
+`Calm.drift_le` assumes that the log normalizer concentrates around its mean. That bound is not yet proved for the frame model, and it is not yet proved that the perturbed finite systems satisfy the hypotheses of `Sync.limit`.
 
 **Cascades.** [LeafTree](lean/LeafTree.lean) and [LeafLaw](lean/LeafLaw.lean) build finite trees with a bounded terminal potential. [LeafValue](lean/LeafValue.lean) and [LeafInvariant](lean/LeafInvariant.lean) compute the change of normalizer and show that the depths keep their joint law under the tilt. [PathRecipe](lean/PathRecipe.lean) and [PathTransfer](lean/PathTransfer.lean) give the law of two paths sampled under the same disorder.
 
