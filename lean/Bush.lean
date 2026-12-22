@@ -1,4 +1,4 @@
-import FieldCloud
+import BranchComp
 import CascadeValue
 /-! A random tree of finite depth with independent marks on its branches. The masses and the marks
 are fixed first, and any leaf energy of light growth can then be put on it. -/
@@ -24,7 +24,7 @@ def Flow (κ : Measure X) {k : ℕ} (s : Fin k → ℝ) {A B J : Type} [Measurab
   ∃ d : Family P A B t, (∀ p, d.original p = μ) ∧ d.bare = ν ∧ d.forget = forget ∧ d.mass = mass ∧ d.energy = value κ k s f ∧
     (∀ p, ∀ᵐ a ∂μ, (∑' j, w j (forget a) * Real.exp (f (p, br j a))) = d.weighted p a) ∧
     Agrees (Measure.dirac ()) d w (fun j z => f (z.1.1, br j z.1.2)) dist (fun j z => (z.1.1, br j z.1.2)) ∧
-    ((∀ z, f z = 0) → Grown (Measure.dirac ()) 1 d w fun j z => f (z.1.1, br j z.1.2))
+    ((∀ z, f z = 0) → Grown (Measure.dirac ()) 1 d w fun j z => f (z.1.1, br j z.1.2)) ∧ ∀ [IsProbabilityMeasure κ], Twofold κ s d dist br f
 
 /-- The motion of the marks along one branch. -/
 structure Grow {A B J : Type} [MeasurableSpace A] [MeasurableSpace J] {k : ℕ} (μ : Measure A) (forget : A → B) (dist : J → J → ℕ)
@@ -102,7 +102,7 @@ def Bush.tip (κ : Measure X) (s : Fin 0 → ℝ) : Bush κ 0 s where
   shape := Schedule.tip _
   run {b} _ {P} _ a f hf := by
     have m : Measurable fun p : P => f (p, Fin.elim0) := hf.meas.comp (measurable_id.prodMk measurable_const)
-    refine ⟨leaf _ m, fun _ => rfl, rfl, rfl, rfl, rfl, fun p => Eventually.of_forall fun a => ?_, ?_, fun h => ?_⟩
+    refine ⟨leaf _ m, fun _ => rfl, rfl, rfl, rfl, rfl, fun p => Eventually.of_forall fun a => ?_, ?_, fun h => ?_, ?_⟩
     · simp [leaf]
     · refine ⟨univ, MeasurableSet.univ, fun _ => Eventually.of_forall fun _ => mem_univ _, fun z _ =>
         ⟨Equiv.refl _, fun _ _ => rfl, fun _ _ => rfl, fun _ _ => rfl, fun _ => ?_⟩⟩
@@ -116,6 +116,9 @@ def Bush.tip (κ : Measure X) (s : Fin 0 → ℝ) : Bush κ 0 s where
         congr 1
       rw [e] at g
       exact g
+    · refine ⟨fun p i => ⟨measurable_id.prodMk measurable_const, ?_⟩, fun p i j => ⟨measurable_id.prodMk measurable_const, ?_⟩⟩
+      · simp [leaf, lane, Measure.map_dirac, Measure.dirac_prod_dirac]
+      · simp [leaf, lanes, Measure.map_dirac, Measure.dirac_prod_dirac]
   grow {T} _ φ _ := by
     refine ⟨Field.zero (Measure.dirac ()) _, ⟨rfl, fun _ _ => ?_, fun _ => ?_, fun _ _ _ => rfl, fun _ _ _ _ i => i.elim0⟩⟩
     · simp [Field.zero]
@@ -190,7 +193,7 @@ def Bush.node {k : ℕ} {s : Fin k → ℝ} (c : Bush κ k s) {u : ℝ} (hu : 0 
     · simp [extend]
     · rw [extend_cons]; exact c.shape
   run {b} hb {P} _ a f hf := by
-    obtain ⟨d, h1, h2, h3, h4, h5, h6, h7, h8⟩ := c.run hb hf.shift
+    obtain ⟨d, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := c.run hb hf.shift
     have fin (p : P) : FiniteStep u κ fun x => d.energy (p, x) := by rw [h5]; exact hf.shift.finite hb hs hu p
     obtain ⟨last, hl, q⟩ := posterior d (Rank.source hu).some (Kernel.const P κ) fin
     have pr (p : P) : κ ⊗ₘ atParent d.original p = κ.prod c.μ := by
@@ -208,7 +211,8 @@ def Bush.node {k : ℕ} {s : Fin k → ℝ} (c : Bush κ k s) {u : ℝ} (hu : 0 
         unmarked := by rw [h2]; exact Renewal.process hu _ }
     let D : Sorter (X × c.A) := Classical.choice sorter_exists
     have h3' : (build L D).forget = remap fun z : X × c.A => c.forget z.2 := by change collapse d = _; funext x; rw [collapse, h3]
-    refine ⟨build L D, fun p => rfl, rfl, h3', ?_, ?_, fun p => ?_, ?_, fun h => Grown.node (h8 fun z => h _) L D⟩
+    refine ⟨build L D, fun p => rfl, rfl, h3', ?_, ?_, fun p => ?_, ?_, fun h => Grown.node (h8 fun z => h _) L D,
+      Twofold.node hb (s := Fin.cons u s) (Fin.cases hu hs) hf c.brm h9 L D (Rank.source hu).some (fun _ => rfl) h5⟩
     · change (fun x => Cascade.total x d.mass) = _; rw [h4]
     · change recursion u (Kernel.const P κ) d.energy = _
       rw [h5]; rfl

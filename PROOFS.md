@@ -86,6 +86,16 @@ It is not yet proved that the interpolated systems of Section 3 are sequences of
 | Rules for replica averages, and the comparison of two energies at bounded distance | [Averages](lean/Averages.lean) |
 | If the two covariances agree on the diagonal, both changes are at most a multiple of the mean distance of the covariances at two replicas | `Even.level_near` and `Even.free_near` in [Swap](lean/Swap.lean) |
 
+**Two leaves of the reweighted tree.** To compare a row with its version on the tree, averages over drawn leaves are written with the marks along two branches.
+
+| Step | File |
+|---|---|
+| The law of the marks along one branch and along two branches with a given common depth, independent of the masses | `Twofold.node` in [Branches](lean/Branches.lean), used in [Bush](lean/Bush.lean) |
+| The same laws for marks mapped to a factor, and for sums of energies of independent marks | [BranchComp](lean/BranchComp.lean), [BranchAdd](lean/BranchAdd.lean) |
+| Drawing the leaves first and the states afterwards | [LeafDraws](lean/LeafDraws.lean) |
+| A replica average of a function of the common depths, times a function of the marks and states of two draws, as an average over the masses alone | `Bush.average` in [Turned](lean/Turned.lean) |
+| If one part of the energy does not involve the state, its marks separate from the rest | `pair_split` and `pair_product` in [PairSplit](lean/PairSplit.lean), with [Mute](lean/Mute.lean) |
+
 **Cascades.** [LeafTree](lean/LeafTree.lean) and [LeafLaw](lean/LeafLaw.lean) build finite trees with a bounded terminal potential. [LeafValue](lean/LeafValue.lean) and [LeafInvariant](lean/LeafInvariant.lean) compute the change of normalizer and show that the depths keep their joint law under the tilt. [PathRecipe](lean/PathRecipe.lean) and [PathTransfer](lean/PathTransfer.lean) give the law of two paths sampled under the same disorder.
 
 **Observations.** [Insertion](lean/Insertion.lean) and [Replica](lean/Replica.lean) pass from fixed replica moments to the shared normalizer and its logarithm. [ResponseLimit](lean/ResponseLimit.lean) identifies the limiting response entry in any joint weak limit satisfying its tests.

@@ -280,6 +280,8 @@ Thermostat.lean
 Probe.lean
 FieldMake.lean
 FieldCloud.lean
+Branches.lean
+BranchComp.lean
 Bush.lean
 BushLaw.lean
 Sway.lean
@@ -307,3 +309,8 @@ BlendFlow.lean
 BlendRise.lean
 Averages.lean
 Swap.lean
+BranchAdd.lean
+LeafDraws.lean
+Turned.lean
+PairSplit.lean
+Mute.lean

@@ -130,7 +130,7 @@ theorem Bush.depth_law [IsProbabilityMeasure κ] (c : Bush κ k s) (h0 : ∀ i, 
     ∫⁻ x, ((c.leafLaw x).prod (c.leafLaw x)) {z | code s (c.dist z.1 z.2) ∈ E} ∂c.ν = uniform.map (round s) E := by
   have hf : Tame (P := Unit) (fun _ : X => 0) (fun _ => 0) (fun _ : Unit × (Fin k → X) => (0:ℝ)) :=
     ⟨measurable_const, fun _ _ => by simp⟩
-  obtain ⟨d, -, h2, h3, h4, -, -, h7, h8⟩ := c.run (b := fun _ => 0) ⟨measurable_const, fun _ => le_rfl, fun _ => by simp⟩ hf
+  obtain ⟨d, -, h2, h3, h4, -, -, h7, h8, -⟩ := c.run (b := fun _ => 0) ⟨measurable_const, fun _ => le_rfl, fun _ => by simp⟩ hf
   let m : Model 1 :=
     { P := Unit, A := c.A, B := c.B, J := c.J, V := Unit, ν := Measure.dirac (), initial := Measure.dirac (), t := c.t, d := d, w := c.w
       f := fun _ _ => 0, grown := h8 fun _ => rfl }
