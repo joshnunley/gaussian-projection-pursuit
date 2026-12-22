@@ -6,7 +6,7 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 
 | Result in the paper | Proved in Lean | Not proved in Lean |
 |---|---|---|
-| **Theorem 1**, marked pressure formula | The limit, in mean and almost surely, with no unproved input: independent marks with any law, bounded potentials that are Lipschitz in the scores, row counts proportional to the dimension, and at least one fitted score. See [The formula](#the-formula) | The last sentence of the statement: the bound $\alpha rL^2/(2J)$ for steps of equal length |
+| **Theorem 1**, marked pressure formula | The whole theorem, with no unproved input: the limit in $L^1$ and almost surely, and the bound $\alpha rL^2/(2J)$ for steps of equal length. Marks are independent with any law, potentials are bounded and Lipschitz in the scores, row counts are proportional to the dimension, and there is at least one fitted score. See [The formula](#the-formula) | Nothing |
 | **Lemma 2**, matrix support | The inverse price equations, the sign for two inverse pairs, the reverse equations and the cost identity. The supporting pair of every step path. The bound for a linear field on a frame, with its limit in the form of the paper, uniformly over the trees | The finite spin minimization and its duality |
 | **Lemma 3**, synchronized arrays | Positivity and ultrametricity from the Ghirlanda–Guerra identities. Subsequential limits of overlap arrays are synchronized when the identities hold up to errors that tend to zero. Convergence under refinement. For every sequence of finite systems with bounded row changes and a base energy on a marked tree, the perturbed systems have synchronized limits along a common subsequence, for almost every choice of amplitudes. The interpolated systems of Section 3 are of this form | Nothing that the two bounds need |
 | **Lemma 4**, observation response | The comparison of one row with its version on the tree, for tests with any number of replicas, and its limit for the systems of Section 3. Replica identities with shared disorder, the change of measure on finite cascades, and the response from the one-row and two-row tests | Nothing that the proof needs. Theorem 1 uses it for smooth potentials only. The lower bound uses the increment of a row in the form `Scene.row_free` in [Scene](lean/Scene.lean) and its limit |
@@ -24,13 +24,16 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 
 ### The formula
 
-[MarkedFormula](lean/MarkedFormula.lean) has the theorem. Let $F(y,x)$ be jointly measurable, bounded by $B$, and $L$-Lipschitz in $x\in\mathbb R^r$ with $r\ge1$. Let the marks be independent with any law $\nu$ on any measurable space, independent of a Gaussian matrix with $n_k$ rows in dimension $d_k$, and let $n_k/d_k\to\alpha$. The frames have any rotation invariant probability laws, and there is only one in each dimension.
+`marked_perceptron` in [TheoremOne](lean/TheoremOne.lean) is the theorem as the paper states it. Let $F(y,x)$ be jointly measurable, bounded by $B$, and $L$-Lipschitz in $x\in\mathbb R^r$ with $r\ge1$. Let the marks be independent with any law $\nu$ on any measurable space, independent of a Gaussian matrix with $n_k$ rows in dimension $d_k$, and let $n_k/d_k\to\alpha$. The frames have any rotation invariant probability laws, and there is only one in each dimension.
 
 | Theorem | Conclusion |
 |---|---|
+| `marked_perceptron`, in [TheoremOne](lean/TheoremOne.lean) | If $d_k\ge ck$ for large $k$ with some $c>0$, then $\log Z_k/d_k\to\inf_q\{A(q)+\alpha\Phi(q)\}$ in $L^1$ and almost surely, for any joint law of the systems of different sizes. The infimum over paths with $J$ steps of equal length is larger by at most $\alpha rL^2/(2J)$ |
+| `pressure_near`, in [TheoremOne](lean/TheoremOne.lean) | The limit in $L^1$ if only $d_k\to\infty$ |
+| `equal_steps`, in [EqualSteps](lean/EqualSteps.lean) | The statement about steps of equal length, for every $J\ge1$ |
 | `pressure_mean` | If $d_k\to\infty$, then $\mathbb E\log Z_k/d_k\to\inf_q\{A(q)+\alpha\Phi(q)\}$ |
-| `pressure_sure` | If $d_k\ge ck$ for large $k$ with some $c>0$, then $\log Z_k/d_k$ has the same limit almost surely, for any joint law of the systems of different sizes |
-| `formula_sure` | The second statement for marks in a finite-dimensional space and tests that are Lipschitz in both arguments, which is what Theorem 7 uses |
+| `pressure_sure` | The almost sure limit alone |
+| `formula_sure` | The almost sure limit for marks in a finite-dimensional space and tests that are Lipschitz in both arguments, which is what Theorem 7 uses |
 | `formula_plain`, in [NoMarks](lean/NoMarks.lean) | The same for rows without marks, for any number of fitted scores, zero included |
 
 There is no unproved input. The infimum is over the step paths of the paper, `Law.Path`, with last value below $I$. $\Phi$ is the recursion `Law.chain` averaged over the marks. The proof goes through the two bounds below.
@@ -42,7 +45,12 @@ There is no unproved input. The infimum is over the step paths of the paper, `La
 | Any dimensions and row counts in place of $\lfloor\alpha N\rfloor$ rows in dimension $N$ | [RowLimit](lean/RowLimit.lean) |
 | Lipschitz potentials | [LipLimit](lean/LipLimit.lean) |
 | Exponential concentration of $\log Z$ about its mean over rows and marks | [RowSure](lean/RowSure.lean), with [RowSteady](lean/RowSteady.lean) |
-| The theorem, and Theorem 7 and (22) without a hypothesis | [MarkedFormula](lean/MarkedFormula.lean) |
+| The limits, and Theorem 7 and (22) without a hypothesis | [MarkedFormula](lean/MarkedFormula.lean) |
+| More mass on a Gaussian step raises the logarithmic mean of an $L$-Lipschitz function by at most $(m'-m)L^2\operatorname{tr}a/2$ | [MassShift](lean/MassShift.lean) |
+| Steps of equal mass may be put together, in the row term and in the cost | [Regroup](lean/Regroup.lean) |
+| Steps of equal length | [EqualSteps](lean/EqualSteps.lean) |
+
+For steps of equal length the proof differs from the paper. Restricting a path to the grid raises each jump time $s_j$ to the next grid point and leaves the increments unchanged. The cost then goes down, because $\{\log\det(R+sa)-\log\det R\}/s$ decreases in $R$ and in $s$. The row term is compared one step at a time, so neither the duality of Lemma 2 nor a minimizer is needed.
 
 ### An earlier reduction
 

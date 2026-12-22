@@ -2,7 +2,7 @@
 
 Lean companion for Joshua Nunley's paper, [Hexagon 2612.05214](https://hexagonmath.org/abs/2612.05214).
 
-**What is proved.** Lean certifies the limit in Theorem 1 of the paper, in mean and almost surely, and Theorem 7, with no unproved input. It does not certify the error bound for steps of equal length in Theorem 1, or Theorem 9 and what follows from it. The [proof map](PROOFS.md) goes through the paper result by result and says what is proved in Lean, what is assumed there, and what rests on the written proof alone.
+**What is proved.** Lean certifies Theorem 1 of the paper, the marked pressure formula, and Theorem 7, the characterization of the feasible laws, with no unproved input. It does not certify Theorem 9 or Corollary 10. The [proof map](PROOFS.md) goes through the paper result by result and says what is proved in Lean, what is assumed there, and what rests on the written proof alone.
 
 No file contains `sorry`, an added axiom or `native_decide`. Statements that Lean does not prove appear as hypotheses of the theorems that use them, so read the hypotheses along with the conclusion.
 

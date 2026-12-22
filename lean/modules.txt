@@ -412,3 +412,7 @@ LipLimit.lean
 RowSure.lean
 MarkedFormula.lean
 NoMarks.lean
+MassShift.lean
+Regroup.lean
+EqualSteps.lean
+TheoremOne.lean
