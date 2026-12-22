@@ -6,12 +6,12 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 
 | Result in the paper | Proved in Lean | Not proved in Lean |
 |---|---|---|
-| **Theorem 1**, marked pressure formula | The upper bound for the mean log normalizer, for smooth bounded potentials and independent marks, at every step path. See [Upper bound](#upper-bound). Separately, the final comparison: convergence in mean and almost surely follows from the inputs listed below | The lower bound, general Lipschitz potentials, and almost sure convergence for the actual random frames. **Theorem 1 is not certified** |
+| **Theorem 1**, marked pressure formula | Both bounds for the mean log normalizer, for smooth bounded potentials and independent marks. See [Upper bound](#upper-bound) and [Lower bound](#lower-bound). Separately, a comparison with inputs as hypotheses: convergence in mean and almost surely follows from the inputs listed below | The statement of the theorem itself: general numbers of rows in the lower bound, Lipschitz potentials, and almost sure convergence. **Theorem 1 is not certified** |
 | **Lemma 2**, matrix support | The inverse price equations, the sign for two inverse pairs, the reverse equations and the cost identity. The supporting pair of every step path. The bound for a linear field on a frame, with its limit in the form of the paper, uniformly over the trees | The finite spin minimization and its duality |
-| **Lemma 3**, synchronized arrays | Positivity and ultrametricity from the Ghirlanda–Guerra identities. Subsequential limits of overlap arrays are synchronized when the identities hold up to errors that tend to zero. Convergence under refinement. For every sequence of finite systems with bounded row changes and a base energy on a marked tree, the perturbed systems have synchronized limits along a common subsequence, for almost every choice of amplitudes. The interpolated systems of Section 3 are of this form | Nothing that the upper bound needs. The systems with one more coordinate are not treated |
-| **Lemma 4**, observation response | The comparison of one row with its version on the tree, for tests with any number of replicas, and its limit for the systems of Section 3. Replica identities with shared disorder, the change of measure on finite cascades, and the response from the one-row and two-row tests | The increment of the log normalizer when a row is added, in the limit |
+| **Lemma 3**, synchronized arrays | Positivity and ultrametricity from the Ghirlanda–Guerra identities. Subsequential limits of overlap arrays are synchronized when the identities hold up to errors that tend to zero. Convergence under refinement. For every sequence of finite systems with bounded row changes and a base energy on a marked tree, the perturbed systems have synchronized limits along a common subsequence, for almost every choice of amplitudes. The interpolated systems of Section 3 are of this form | Nothing that the two bounds need |
+| **Lemma 4**, observation response | The comparison of one row with its version on the tree, for tests with any number of replicas, and its limit for the systems of Section 3. Replica identities with shared disorder, the change of measure on finite cascades, and the response from the one-row and two-row tests | Nothing for smooth potentials. The lower bound uses the increment of a row in the form `Scene.row_free` in [Scene](lean/Scene.lean) and its limit |
 | **Lemma 5**, tangent equation | The horizontal integration by parts on the frame, the limiting stationarity identity for the systems of Section 3, and the price of the limit path | Nothing for smooth potentials |
-| **Lemma 6**, increment on a frame | Nothing specific | Written |
+| **Lemma 6**, increment on a frame | The change of the mean log normalizer from dimension $N$ to $N+1$ with explicit errors, and its limit along the systems of Section 3, which is at least $A(q)$ for the limit path $q$. See [Lower bound](#lower-bound) | Nothing for smooth potentials |
 | **Theorem 7**, feasible laws | The whole theorem, in the form of the paper, given Theorem 1: almost surely the possible weak limits are exactly the laws with $I_{S,K}(\nu)\le V(S,K)$ for every schedule and compatible price, and each is approached along the full sequence. See [Theorem 7](#theorem-7) | Theorem 1 |
 | **Lemma 8**, trimming | The whole lemma, with no unproved input. See [Trimming](#trimming) | Nothing |
 | Equations (18), (19), (21), (22), costs and cooling | The transport cost of a schedule with a compatible price, the tests (21) for one pair, the control formula (22), and convergence of the largest average to it, given Theorem 1. See [Costs](#costs) | Theorem 1 |
@@ -148,6 +148,38 @@ There is no unproved input. The path and its cost are those of `Law.Path`, and t
 | The supporting pair of a step path | `Fits.exists_price` in [StepPrice](lean/StepPrice.lean) |
 | Finer and finer trees that contain the jumps of a step path | [TreeGrid](lean/TreeGrid.lean) |
 | The row term on a tree as the recursion of the paper, and its independence of the tree | [TreeChain](lean/TreeChain.lean), [StepMatch](lean/StepMatch.lean), [PathTree](lean/PathTree.lean) |
+
+### Lower bound
+
+`pressure_lower` in [LowerBound](lean/LowerBound.lean) says the following. Let $h$, $\nu$ and the laws of the frames be as in the upper bound, let $\alpha\ge0$, and take $\lfloor\alpha N\rfloor$ rows in dimension $N$. If $I\le A(q)+\alpha\Phi(q)$ for every step path $q$, then for every $\varepsilon>0$ and all large $N$,
+
+$$\tfrac1N\,\mathbb E\log Z_N\ge I-\varepsilon .$$
+
+There is no unproved input. The number of fitted scores is at least one. Together with the upper bound this gives the limit of the means for these numbers of rows.
+
+The proof differs from the paper in two places. The number of rows is interpolated linearly between whole numbers, where the paper averages over a shift. The trees are fixed while the dimension grows, and the dimensions with a small increment are chosen after the tree.
+
+**One more coordinate (Lemma 6).** The frame in dimension $N+1$ is that of a Gaussian array with one more row.
+
+| Step | File |
+|---|---|
+| The overlaps of the larger frame to first order, and the laws of the two frames | [OneMore](lean/OneMore.lean), [Larger](lean/Larger.lean), [LargerLaw](lean/LargerLaw.lean) |
+| Systems of rows that see a general frame, and one row against its version on the tree | [Band](lean/Band.lean), [BandTest](lean/BandTest.lean), [BandFlow](lean/BandFlow.lean) |
+| The rotation between the two frames, with a linear field on the new coordinate, and the bound for its rate | [HoistForm](lean/HoistForm.lean), [Hoist](lean/Hoist.lean), [HoistFlow](lean/HoistFlow.lean) |
+| The Gaussian integral over the new coordinate on a cube, uniformly over the trees | [QuadLow](lean/QuadLow.lean), [CubeLow](lean/CubeLow.lean), [Summit](lean/Summit.lean) |
+| The two ends of the exchange | [TreeSwap](lean/TreeSwap.lean), [Knob](lean/Knob.lean), [SceneFlat](lean/SceneFlat.lean), [TwoSystems](lean/TwoSystems.lean), [RaiseEnds](lean/RaiseEnds.lean) |
+| The inequality from $N$ to $N+1$, and its error as a constant times the small quantities | `Raise.step` in [RaiseStep](lean/RaiseStep.lean), with [Raise](lean/Raise.lean), and `Raise.loss_le` in [Loss](lean/Loss.lean) |
+
+**The limit.**
+
+| Step | File |
+|---|---|
+| The value of the Gaussian integral is at least the entropy term of the limit path | `Crown.low` in [Crown](lean/Crown.lean) |
+| The price of a limit path is at least that of a step path, up to an error that vanishes | [SpinLow](lean/SpinLow.lean), `price_low` in [LowerPath](lean/LowerPath.lean) |
+| Systems in all dimensions on one sequence of trees, and their changes by one row and by one dimension | [Floors](lean/Floors.lean), [RowBlend](lean/RowBlend.lean) |
+| One more dimension adds at least the entropy term in the limit | [RaiseLow](lean/RaiseLow.lean) |
+| The total increment, with its limit and a bound from below for all sizes | `Floor.gain_low` and `Floor.gain_floor` in [GainLow](lean/GainLow.lean) |
+| The sum of the increments | [LevMeas](lean/LevMeas.lean), `Floor.quench_low` in [LowerBound](lean/LowerBound.lean) |
 
 ### Other inputs
 
