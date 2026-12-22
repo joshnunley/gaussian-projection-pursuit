@@ -16,11 +16,11 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 | **Lemma 8**, trimming | The whole lemma, with no unproved input. See [Trimming](#trimming) | Nothing |
 | Equations (18), (19), (21), (22), costs and cooling | The transport cost of a schedule with a compatible price, the tests (21) for one pair, the control formula (22), and convergence of the largest average to it, with no unproved input. See [Costs](#costs) | Nothing |
 | Equation (20), lost second moments | The whole statement and the lower semicontinuity that follows it, for continuous schedules converging pointwise and any continuous nondecreasing positive price, with no unproved input. See [Costs](#costs) | Nothing. A process is part of the data for a general continuous schedule. Its existence is proved for piecewise linear schedules |
-| Equation (23), cost of the frame | The form with a log determinant for each jump | The form with integrals along the segments |
+| Equation (23), cost of the frame | The identity of the paper for every step path, with the integrals along the segments: `integral_cost` in [IntegralCost](lean/IntegralCost.lean) | Nothing |
 | **Theorem 9**, empirical risk | The whole theorem, with no unproved input: the possible laws of labels and fitted scores, with free, fixed and convergent overlaps, a fit that sees only labels and data, equation (24), and the limits of the overlaps and of the score at a new observation. See [Theorem 9](#theorem-9) | Nothing in the statement. The remarks after it, on auxiliary parameters and on convergence in probability with two moments, are written |
 | **Equation (25)**, the variational value | The formula for every bounded continuous score and every overlap, singular or not, with the infimum over step functions $M$, $\lambda$ and positive definite $C$, and no unproved input. See [Equation (25)](#equation-25) | The remark that integrable $M$ and $\lambda$ and singular $C$ leave the infimum unchanged |
-| The example of a nonconvex set of laws | Nothing specific | Written |
-| **Corollary 10**, unbounded labels | Clipping, tail limits and the transfer through suprema and infima | Instantiation with the models of the paper |
+| The example of a nonconvex set of laws | The whole example, with no unproved input: `not_convex` in [Nonconvex](lean/Nonconvex.lean) | Nothing |
+| **Corollary 10**, labels of any law | The whole corollary, with no unproved input and no moment of the label: the possible weak limits, the best scores for every bounded continuous $h$, formula (25) with the original label, and the score at a new observation. See [Corollary 10](#corollary-10) | Nothing |
 
 ## Theorem 1
 
@@ -272,6 +272,7 @@ Write $P(H)$ for the limit divided by $\alpha$, and $G(H)=\lim_{t\to\infty}P(tH)
 | Lower semicontinuity of $I_{S,K}$ along converging schedules, with no condition on second moments | `least_lsc` in [Lost](lean/Lost.lean) |
 | The same two facts for the costs in Theorem 7 | `System.least_lost` and `System.least_lsc` in [Polygon](lean/Polygon.lean) |
 | (21), the tests for one schedule and price, at any cost $b\ge0$ | `System.single_law` in [Costform](lean/Costform.lean) |
+| (23), the cost of a step path in integral form | `integral_cost` in [IntegralCost](lean/IntegralCost.lean) |
 | (22), $G(H)$ as an infimum over schedules and prices | `zero_temperature` in [Costform](lean/Costform.lean) |
 | $G(H)$ is the almost sure limit of the largest average over frames | `maximum_sure` in [MarkedFormula](lean/MarkedFormula.lean) |
 
@@ -347,8 +348,11 @@ The rows $x_i$ are independent standard Gaussian vectors in dimension $d$, $n/d\
 | $\xi_R$ depends continuously on $R$ and $\xi$, weakly and with second moments | [OverlapLaw](lean/OverlapLaw.lean) |
 | Part 1 on the event of `AllFit` | [LabelLaws](lean/LabelLaws.lean) |
 | Uniform convergence from convergence along sequences | [SequenceUniform](lean/SequenceUniform.lean) |
-| Equation (24), the maximum over all frames, and the limits of the overlaps | [BestRisk](lean/BestRisk.lean) |
+| Equation (24), the maximum over all frames, and the limits of the overlaps | [BestLimit](lean/BestLimit.lean), [BestRisk](lean/BestRisk.lean) |
 | The score at a new observation | [FreshScore](lean/FreshScore.lean) |
+| The example of a nonconvex set of laws | [Nonconvex](lean/Nonconvex.lean) |
+
+`not_convex` in [Nonconvex](lean/Nonconvex.lean) is the example after the theorem. For $k=r=1$, $Y=G$ and $u^2<2-4/\pi$ the laws of $(G,G)$ and $(G,-G)$ have the form $\xi_R$ with $\xi\in\mathcal H$, and their equal mixture does not. The mixture fails the test for one segment with the constant price $I$.
 
 ## Equation (25)
 
@@ -372,7 +376,27 @@ The statement concerns $\mathcal H$ only, so it needs no observations. `value_in
 
 ## Corollary 10
 
-[Labels](lean/Labels.lean) proves that the clipped decoder is continuous and correct on retained labels, with the tail limit for every real label law. [LabelTransfer](lean/LabelTransfer.lean) passes the errors through suprema and infima uniformly over overlaps, given convergence at each cutoff.
+[AnyLabels](lean/AnyLabels.lean) states the corollary for the model of Theorem 9 with real labels $Y=\phi(G,\epsilon)$ of any law, with no unproved input. The other hypotheses are those of Theorem 9, without the fourth moment.
+
+`Coded Z u` in [CodedLabels](lean/CodedLabels.lean) is the set of laws of $(G,Y,Z)$ that pass the tests of Theorem 7 when $Y$ is represented by $\arctan Y$. `coded_mark` proves that their mark $(G,Y)$ has the law of the model.
+
+| Theorem | Conclusion |
+|---|---|
+| `any_laws` | Almost surely, for all laws $\nu$ at once: $\nu=\xi_R$ for some $R\in\mathcal R$ and $\xi$ in `Coded Z u` if and only if $\nu$ is a weak limit of labels and scores along a subsequence, and then it is approached weakly along the full sequence. The same at each fixed $R$, for frames with $W_*^\top W=R$ and for frames with $W_*^\top W\to R$ |
+| `any_fit`, `any_fit_sure` | For a prescribed law, a measurable rule picks a frame from the labels and the matrix alone, and for every law above its fits converge weakly almost surely. The rule compares the laws of $(\arctan Y,\cdot)$ |
+| `any_risk` | Almost surely, for all bounded continuous $h$ at once, all parts of `BestScores` hold with the original label, and $v_h(R)$ is given by formula (25) with the original label for every $R\in\mathcal R$ |
+
+The proof applies Theorem 9 and formula (25) to the label $\arctan Y$. The upper and lower bounds for the best scores need only weak limits, so they pass to $Y$ directly. Clipping enters in formula (25) alone. The paper clips in both places.
+
+| Step | File |
+|---|---|
+| The clipped decoder is continuous and correct on retained labels, with the tail limit for every real label law | [Labels](lean/Labels.lean) |
+| Errors pass through suprema and infima | [LabelTransfer](lean/LabelTransfer.lean) |
+| Weak limits of coded laws decode to weak limits, because $\arctan$ is an embedding, and every feasible law of coded marks is the code of a law | [CodedLabels](lean/CodedLabels.lean) |
+| Uniform convergence, the maximum over all frames and the limits of overlaps from two bounds along sequences. Theorem 9 uses this file too | [BestLimit](lean/BestLimit.lean) |
+| The possible laws and the best scores with the original label | [CodedRisk](lean/CodedRisk.lean) |
+| Formula (25) with the original label | [CodedFormula](lean/CodedFormula.lean) |
+| The corollary for the model | [AnyLabels](lean/AnyLabels.lean) |
 
 ## Reading an axiom report
 

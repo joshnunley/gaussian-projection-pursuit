@@ -429,6 +429,7 @@ AllFit.lean
 OverlapLaw.lean
 LabelLaws.lean
 SequenceUniform.lean
+BestLimit.lean
 BestRisk.lean
 FreshScore.lean
 HiddenRisk.lean
@@ -439,3 +440,9 @@ BackwardValue.lean
 Majorant.lean
 OverlapValue.lean
 ValueFormula.lean
+CodedLabels.lean
+CodedRisk.lean
+CodedFormula.lean
+AnyLabels.lean
+IntegralCost.lean
+Nonconvex.lean
