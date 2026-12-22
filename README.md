@@ -23,6 +23,8 @@ python3 verify.py
 
 ## Versions
 
+[v2.0.0](https://github.com/joshnunley/gaussian-projection-pursuit/tree/v2.0.0) is the companion for version 2 of the paper. It has complete proofs of Theorems 1 and 7.
+
 [v1.0.0](https://github.com/joshnunley/gaussian-projection-pursuit/tree/v1.0.0) is the companion cited by version 1 of the paper. Its sixteen Lean modules are unchanged here.
 
 ## Who wrote this
