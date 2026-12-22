@@ -15,7 +15,7 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 | **Theorem 7**, feasible laws | The whole theorem, in the form of the paper, given Theorem 1: almost surely the possible weak limits are exactly the laws with $I_{S,K}(\nu)\le V(S,K)$ for every schedule and compatible price, and each is approached along the full sequence. See [Theorem 7](#theorem-7) | Theorem 1 |
 | **Lemma 8**, trimming | The whole lemma, with no unproved input. See [Trimming](#trimming) | Nothing |
 | Equations (18), (19), (21), (22), costs and cooling | The transport cost of a schedule with a compatible price, the tests (21) for one pair, the control formula (22), and convergence of the largest average to it, given Theorem 1. See [Costs](#costs) | Theorem 1 |
-| Equation (20), lost second moments | Nothing specific. The Lean proof of Theorem 7 does not use it | Written |
+| Equation (20), lost second moments | The whole statement and the lower semicontinuity that follows it, for continuous schedules converging pointwise and any continuous nondecreasing positive price, with no unproved input. See [Costs](#costs) | Nothing. A process is part of the data for a general continuous schedule. Its existence is proved for piecewise linear schedules |
 | Equation (23), cost of the frame | The form with a log determinant for each jump | The form with integrals along the segments |
 | **Theorem 9**, empirical risk | Nothing specific | Written |
 | **Corollary 10**, unbounded labels | Clipping, tail limits and the transfer through suprema and infima | Instantiation with the models of the paper |
@@ -83,11 +83,16 @@ Write $P(H)$ for the limit divided by $\alpha$, and $G(H)=\lim_{t\to\infty}P(tH)
 | Result in the paper | Theorem |
 |---|---|
 | Theorem 7 | `possible_laws_cost` in [Costform](lean/Costform.lean) |
+| (20), lost second moments along converging schedules | `least_lost` in [Lost](lean/Lost.lean) |
+| Lower semicontinuity of $I_{S,K}$ along converging schedules, with no condition on second moments | `least_lsc` in [Lost](lean/Lost.lean) |
+| The same two facts for the costs in Theorem 7 | `System.least_lost` and `System.least_lsc` in [Polygon](lean/Polygon.lean) |
 | (21), the tests for one schedule and price, at any cost $b\ge0$ | `System.single_law` in [Costform](lean/Costform.lean) |
 | (22), $G(H)$ as an infimum over schedules and prices | `zero_temperature` in [Costform](lean/Costform.lean) |
 | $G(H)$ is the almost sure limit of the largest average over frames | `maximum_formula` in [Costform](lean/Costform.lean) |
 
-`maximum_formula` and `possible_laws_cost` have the hypothesis `formula_holds`. `zero_temperature` needs only the order properties of $P$ that follow from it. `System.single_law` has no unproved input.
+`maximum_formula` and `possible_laws_cost` have the hypothesis `formula_holds`. `zero_temperature` needs only the order properties of $P$ that follow from it. `System.single_law`, `least_lost` and `least_lsc` have no unproved input.
+
+Equation (20) uses a second set of definitions, in [Flow](lean/Flow.lean). A `Clock` is a continuous nondecreasing matrix schedule on $[0,1]$ that ends at $I$ and may start at any $F\succeq0$. A `Price` is a continuous nondecreasing path of positive definite matrices, with no link to the schedule. A `Flow` is a process for a clock, with initial value of covariance $F$. The schedules in (20) need to converge only at each time, and the matrix $E$ need not be assumed positive. [Polygon](lean/Polygon.lean) shows that both sets of definitions give the same least cost for a piecewise linear schedule with a compatible price.
 
 | Step | File |
 |---|---|
@@ -97,7 +102,8 @@ Write $P(H)$ for the limit divided by $\alpha$, and $G(H)=\lim_{t\to\infty}P(tH)
 | A law that passes every price inequality passes the maximum tests | [CostPass](lean/CostPass.lean) |
 | The cooling limit for a fixed schedule and price | [Perturb](lean/Perturb.lean), [Push](lean/Push.lean), [Cool](lean/Cool.lean), [Cooled](lean/Cooled.lean) |
 | Feedback controls that reach the recursion | [Flat](lean/Flat.lean), [Feed](lean/Feed.lean), [Ctrl](lean/Ctrl.lean), [Pick](lean/Pick.lean), [Reach](lean/Reach.lean) |
-| Laws of increments and controls on a grid, their realization on a process, and their weak limits | [Record](lean/Record.lean), [Plans](lean/Plans.lean), [PlanLimit](lean/PlanLimit.lean) |
+| Laws of increments and controls on a grid, their realization on a process, and their weak limits | [Walk](lean/Walk.lean), [Record](lean/Record.lean), [Plans](lean/Plans.lean), [PlanLimit](lean/PlanLimit.lean) |
+| Continuous schedules and prices, their grids, and the limit of the costs | [Flow](lean/Flow.lean), [FlowPlan](lean/FlowPlan.lean), [Lost](lean/Lost.lean), [Polygon](lean/Polygon.lean) |
 | Separation of a law from the laws of smaller cost | [Separate](lean/Separate.lean) |
 | Gaussian variables indexed by a Hilbert space, and the process of a schedule | [Isonormal](lean/Isonormal.lean), [Exists](lean/Exists.lean) |
 

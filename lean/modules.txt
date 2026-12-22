@@ -245,6 +245,7 @@ Cool.lean
 Cooled.lean
 Flat.lean
 Feed.lean
+Walk.lean
 Ctrl.lean
 Pick.lean
 Reach.lean
@@ -255,3 +256,7 @@ Separate.lean
 Isonormal.lean
 Exists.lean
 Costform.lean
+Flow.lean
+FlowPlan.lean
+Lost.lean
+Polygon.lean
