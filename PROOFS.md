@@ -8,8 +8,8 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 |---|---|---|
 | **Theorem 1**, marked pressure formula | The final comparison: convergence in mean and almost surely follows from the inputs listed below | Those inputs, for the actual random frames. **Theorem 1 is not certified** |
 | **Lemma 2**, matrix support | The inverse price equations, the sign for two inverse pairs, the reverse equations and the cost identity | The finite spin minimization and its duality |
-| **Lemma 3**, synchronized arrays | Synchronization of all finite arrays from the scalar identities, and convergence under refinement | The perturbation, the scalar Ghirlanda–Guerra identities and ultrametricity for the actual arrays |
-| **Lemma 4**, observation response | Replica identities with shared disorder, the change of measure on finite cascades, and the response from the one-row and two-row tests | The Gaussian encodings of the actual system, existence of the ranked Poisson process, and the limit of the two-path recursion |
+| **Lemma 3**, synchronized arrays | Positivity and ultrametricity from the Ghirlanda–Guerra identities. Subsequential limits of overlap arrays are synchronized when the identities hold up to errors that tend to zero. Convergence under refinement | The perturbation, and the identities up to vanishing errors for the actual arrays |
+| **Lemma 4**, observation response | Replica identities with shared disorder, the change of measure on finite cascades, and the response from the one-row and two-row tests | The Gaussian encodings of the actual system, and the limit of the two-path recursion |
 | **Lemma 5**, tangent equation | The horizontal integration by parts on the frame, and the price from the three-replica identity | The limiting stationarity identity for the random Hamiltonian |
 | **Lemma 6**, increment on a frame | Nothing specific | Written |
 | **Theorem 7**, feasible laws | The whole theorem, in the form of the paper, given Theorem 1: almost surely the possible weak limits are exactly the laws with $I_{S,K}(\nu)\le V(S,K)$ for every schedule and compatible price, and each is approached along the full sequence. See [Theorem 7](#theorem-7) | Theorem 1 |
@@ -32,7 +32,21 @@ Start at [Compose](lean/Compose.lean), `Projection.Pressure.pressure_reduction`.
 
 No theorem here constructs a certificate for the frame model.
 
-**Arrays.** [ClockArray](lean/ClockArray.lean), `Old.synchronized`, takes the scalar identities, positivity of the scalar powers and ultrametricity of the scalar probes. It puts all overlap blocks on one uniform clock. [ColorBridge](lean/ColorBridge.lean) builds that clock from finite cascades. The Poisson input is [Rank.Source](lean/RankProduct.lean), a law on strictly ordered marked points with Poisson counts. Its existence is assumed.
+**Arrays.** [ClockArray](lean/ClockArray.lean), `Old.synchronized`, takes the scalar identities, positivity of the scalar powers and ultrametricity of the scalar probes. It puts all overlap blocks on one uniform clock. [ColorBridge](lean/ColorBridge.lean) builds that clock from finite cascades. The Poisson input is [Rank.Source](lean/RankProduct.lean), a law on strictly ordered marked points with Poisson counts. `Rank.source` in [RankSource](lean/RankSource.lean) proves that it exists for every parameter $s>0$.
+
+The input of `Old.synchronized` comes from these steps. The hypotheses are collected in the structures `Shape`, which holds the exact properties of an overlap array, and `Sync`, which adds the identities for a countable family of kernels. The kernels are finite products of the tree overlap and of real parts of powers $(z^*Rz)^p$ with rational $z$. The paper uses powers of rational convex combinations instead. Both families span the same functions.
+
+| Step | File |
+|---|---|
+| A replica can be duplicated with positive probability, from the identities and exchangeability | `Replicas.duplicate` in [Duplicate](lean/Duplicate.lean) |
+| Positivity and ultrametricity of a scalar array with the identities | `Replicas.nonneg` and `Replicas.similarity` in [Ultrametric](lean/Ultrametric.lean) |
+| The functions that satisfy the identity form a closed linear space | [NewReplica](lean/NewReplica.lean) |
+| The kernels are positive, and rational vectors determine a positive semidefinite matrix | [Kernels](lean/Kernels.lean) |
+| The identity for every continuous function of the block, and the resulting synchronized array | `Sync.all` and `Sync.old` in [Bulk](lean/Bulk.lean) |
+| Compactness, and the passage from vanishing errors to exact identities | `compact` and `Sync.limit` in [BulkLimit](lean/BulkLimit.lean) |
+| The Poisson process: a bounded solution of the renewal equation, arrival times, joint law of the counts | [Renewal](lean/Renewal.lean), [Arrival](lean/Arrival.lean), [Counts](lean/Counts.lean), [PoissonExist](lean/PoissonExist.lean) |
+
+It is not yet proved that the perturbed finite systems satisfy the hypotheses of `Sync.limit`.
 
 **Cascades.** [LeafTree](lean/LeafTree.lean) and [LeafLaw](lean/LeafLaw.lean) build finite trees with a bounded terminal potential. [LeafValue](lean/LeafValue.lean) and [LeafInvariant](lean/LeafInvariant.lean) compute the change of normalizer and show that the depths keep their joint law under the tilt. [PathRecipe](lean/PathRecipe.lean) and [PathTransfer](lean/PathTransfer.lean) give the law of two paths sampled under the same disorder.
 
