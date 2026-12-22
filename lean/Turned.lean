@@ -1,4 +1,4 @@
-import BranchAdd
+import GroveBoth
 import Drawn
 import LeafDraws
 import Sway
@@ -106,6 +106,7 @@ theorem Bush.leaf_map (c : Bush κ k s) (h : Load b a H) {ω : P × c.A} {y : c.
 theorem Bush.turned (c : Bush κ k s) (hb : Light κ b) (hs : ∀ i, 0 < s i) (h : Load b a H) (σ : Measure P) [IsProbabilityMeasure σ] :
     ∃ r : P × c.A → c.A, Measurable r ∧
       (∀ i j, MeasurePreserving (fun ω => (c.forget (r ω), (ω.1, (c.br i (r ω), c.br j (r ω))))) (σ.prod c.μ) (c.ν.prod (σ ⊗ₘ lanes κ k s (pool ρ H) (c.dist i j)))) ∧
+      MeasurePreserving (fun ω => (c.forget (r ω), (ω.1, fun i => c.br i (r ω)))) (σ.prod c.μ) (c.ν.prod (σ ⊗ₘ (grove κ k s (pool ρ H)).map (pick c.path))) ∧
       ∀ᵐ ω ∂σ.prod c.μ, Turned c ρ H ω (r ω) := by
   obtain ⟨d, h1, h2, h3, h4, h5, -, h7, -, h9⟩ := c.run hb (h.tame (ρ := ρ))
   have eo : σ ⊗ₘ d.original = σ.prod c.μ := by
@@ -115,7 +116,7 @@ theorem Bush.turned (c : Bush κ k s) (hb : Light κ b) (hs : ∀ i, 0 < s i) (h
   rw [eo] at mp al
   rw [h2] at mp
   have mr : Measurable fun ω : P × c.A => d.relabel ω.1 ω.2 := d.mr
-  refine ⟨fun ω => d.relabel ω.1 ω.2, mr, fun i j => ?_, ?_⟩
+  refine ⟨fun ω => d.relabel ω.1 ω.2, mr, fun i j => ?_, ?_, ?_⟩
   · have mk := (h.tame (ρ := ρ)).lanes hb hs (c.dist i j)
     have mb : Measurable fun ω : P × c.A => (c.br i (d.relabel ω.1 ω.2), c.br j (d.relabel ω.1 ω.2)) := ((c.brm i).comp mr).prodMk ((c.brm j).comp mr)
     have mT : Measurable fun ω : P × c.A => (c.forget (d.relabel ω.1 ω.2), (ω.1, (c.br i (d.relabel ω.1 ω.2), c.br j (d.relabel ω.1 ω.2)))) :=
@@ -123,10 +124,24 @@ theorem Bush.turned (c : Bush κ k s) (hb : Light κ b) (hs : ∀ i, 0 < s i) (h
     refine ⟨mT, (Measure.prod_eq fun S V hS hV => ?_).symm⟩
     rw [Measure.map_apply mT (hS.prod hV), Measure.prod_apply (mT (hS.prod hV)), Measure.compProd_apply hV, ← lintegral_const_mul _ (Kernel.measurable_kernel_prodMk_left hV)]
     refine lintegral_congr fun p => ?_
-    have q := (h9.two p i j).comp (d.transfer p).transport
+    have q := (h9.1.two p i j).comp (d.transfer p).transport
     rw [h1, h2, h3] at q
     have e := congrArg (fun ν : Measure (c.B × ((Fin k → X) × (Fin k → X))) => ν (S ×ˢ (Prod.mk p ⁻¹' V))) q.map_eq
     rw [Measure.map_apply q.measurable (hS.prod (measurable_prodMk_left hV)), Measure.prod_prod] at e
+    exact e
+  · have mk := (h.tame (ρ := ρ)).grove hb hs
+    have mk' : IsMarkovKernel ((grove κ k s (pool ρ H)).map (pick c.path)) := Kernel.IsMarkovKernel.map _ (pick_meas _)
+    have mb : Measurable fun (ω : P × c.A) i => c.br i (d.relabel ω.1 ω.2) := measurable_pi_lambda _ fun i => (c.brm i).comp mr
+    have mT : Measurable fun ω : P × c.A => (c.forget (d.relabel ω.1 ω.2), (ω.1, fun i => c.br i (d.relabel ω.1 ω.2))) :=
+      (c.proj.measurable.comp mr).prodMk (measurable_fst.prodMk mb)
+    refine ⟨mT, (Measure.prod_eq fun S V hS hV => ?_).symm⟩
+    rw [Measure.map_apply mT (hS.prod hV), Measure.prod_apply (mT (hS.prod hV)), Measure.compProd_apply hV, ← lintegral_const_mul _ (Kernel.measurable_kernel_prodMk_left hV)]
+    refine lintegral_congr fun p => ?_
+    have q := (h9.2 p).comp (d.transfer p).transport
+    rw [h1, h2, h3] at q
+    have e := congrArg (fun ν : Measure (c.B × (c.J → Fin k → X)) => ν (S ×ˢ (Prod.mk p ⁻¹' V))) q.map_eq
+    rw [Measure.map_apply q.measurable (hS.prod (measurable_prodMk_left hV)), Measure.prod_prod] at e
+    rw [Kernel.map_apply _ (pick_meas _)]
     exact e
   · filter_upwards [al, mp.quasiMeasurePreserving.ae c.moments.pos, mp.quasiMeasurePreserving.ae c.total, mp.quasiMeasurePreserving.ae c.leaf_prob] with ω ⟨π, hπ⟩ hy ht hp
     have hw (i : c.J) : c.w (π i) (c.forget ω.2) * Real.exp (pool ρ H (ω.1, c.br (π i) ω.2)) = Real.exp (root κ s ρ H ω.1) * c.w i (d.shifted ω) := by
@@ -150,7 +165,7 @@ theorem Bush.average (c : Bush κ k s) (hb : Light κ b) (hs : ∀ i, 0 < s i) (
     draws (σ.prod c.μ) (fun ω => (c.base ρ).tilted (c.energy H ω)) n
         (fun ω z => G (fun i => (z i).1) * F ((ω.1, (c.br (z l).1 ω.2, c.br (z l').1 ω.2)), ((z l).2, (z l').2))) =
       draws c.ν c.leafLaw n fun _ j => G j * ∫ q, F q ∂pairLaw κ s ρ H σ (c.dist (j l) (j l')) := by
-  obtain ⟨r, mr, hr, ht⟩ := c.turned (ρ := ρ) hb hs h σ
+  obtain ⟨r, mr, hr, -, ht⟩ := c.turned (ρ := ρ) hb hs h σ
   have M1 := h.markov (ρ := ρ)
   have M2 := h.duo_markov (ρ := ρ)
   let Fb : P × ((Fin k → X) × (Fin k → X)) → ℝ := fun q => ∫ u, F (q, u) ∂duo ρ H q

@@ -1,8 +1,10 @@
 import OneTree
+import GramPoly
 /-! **The perturbations of a finite system.** Each product of kernels is realized by Gaussian marks of
 its own on the levels of the tree, so that its covariance is a chosen multiple of the kernel. -/
 open MeasureTheory ProbabilityTheory Set Filter Matrix
 open scoped ENNReal Topology Matrix.Norms.L2Operator
+set_option linter.unusedSectionVars false
 noncomputable section
 namespace Projection.Gibbs
 open Projection.Cascade Projection.Clock Projection.Clock.Bulk Projection.Ordered
@@ -67,30 +69,49 @@ structure Core (ι : Type) [Fintype ι] (k : ℕ) (Y : Type) [MeasurableSpace Y]
 
 variable {r : Type} [Fintype r] {N : ℕ} {U : Type} [MeasurableSpace U] {F : U → Matrix (Fin N) r ℝ} (hF : ∀ a i, Measurable fun u => F u a i)
 
-/-- The marks used for one kernel. -/
-def Slot (l : List (Name r)) : Type := (spins_gram hF l).choose
+section vectors
+variable [DecidableEq r]
 
-instance (l : List (Name r)) : Fintype (Slot hF l) := (spins_gram hF l).choose_spec.choose
+variable (N) in
+/-- The marks used for one kernel. -/
+def Slot (l : List (Name r)) : Type := (spins_sgram N l).choose
+
+instance (l : List (Name r)) : Fintype (Slot N l) := (spins_sgram N l).choose_spec.choose
+
+/-- The vector of a matrix for one kernel. -/
+def ray (l : List (Name r)) : Matrix (Fin N) r ℝ → Slot N l → ℝ := (spins_sgram N l).choose_spec.choose_spec.choose
+
+theorem ray_smooth (l : List (Name r)) : ContDiff ℝ 1 (ray (N := N) l) := (spins_sgram N l).choose_spec.choose_spec.choose_spec.1
+
+theorem ray_eq (l : List (Name r)) (A B : Matrix (Fin N) r ℝ) : ∑ i, ray l A i * ray l B i = spins l (overlap A B) :=
+  ((spins_sgram N l).choose_spec.choose_spec.choose_spec.2 A B).symm
 
 /-- The vector of a state for one kernel. -/
-def vec (l : List (Name r)) : U → Slot hF l → ℝ := (spins_gram hF l).choose_spec.choose_spec.choose
+def vec (F : U → Matrix (Fin N) r ℝ) (l : List (Name r)) (u : U) : Slot N l → ℝ := ray l (F u)
 
-theorem vec_meas (l : List (Name r)) : Measurable (vec hF l) := (spins_gram hF l).choose_spec.choose_spec.choose_spec.1
+include hF in
+theorem vec_meas (l : List (Name r)) : Measurable (vec F l) := by
+  have c : Continuous fun f : Fin N → r → ℝ => ray l (of f) := (ray_smooth (N := N) l).continuous
+  have m : Measurable fun u => (fun a i => F u a i : Fin N → r → ℝ) := measurable_pi_lambda _ fun a => measurable_pi_lambda _ fun i => hF a i
+  exact c.measurable.comp m
 
-theorem vec_eq (l : List (Name r)) (u u' : U) : ∑ i, vec hF l u i * vec hF l u' i = spins l (overlap (F u) (F u')) :=
-  ((spins_gram hF l).choose_spec.choose_spec.choose_spec.2 u u').symm
+omit [MeasurableSpace U] in
+theorem vec_eq (l : List (Name r)) (u u' : U) : ∑ i, vec F l u i * vec F l u' i = spins l (overlap (F u) (F u')) := ray_eq l _ _
+end vectors
 
 variable {J : Type} [Fintype J] [DecidableEq J] {ι : Type} [Fintype ι] {k : ℕ} {s : Fin k → ℝ}
 
 /-- The size of a kernel at two states of one leaf that agree. -/
 def peak [DecidableEq r] (s : Fin k → ℝ) (l : List (Name r)) : ℝ := code s k ^ trees l * spins l (1 : Mat r)
 
-/-- The direction of the marks for each kernel. -/
-def dirs (ι : Type) (s : Fin k → ℝ) (l : J → List (Name r)) (w : J → ℝ) (j : J) (u : U) : Coef (ι ⊕ Σ i, Slot hF (l i)) k := fun m =>
-  Sum.elim (fun _ => 0) fun p => if p.1 = j then √(w j * step s (trees (l j)) m) * vec hF (l p.1) u p.2 else 0
+variable [DecidableEq r]
 
-omit [Fintype J] [Fintype ι] in
-theorem dirs_meas (l : J → List (Name r)) (w : J → ℝ) (j : J) : Measurable (dirs hF ι s l w j) := by
+/-- The direction of the marks for each kernel. -/
+def dirs (F : U → Matrix (Fin N) r ℝ) (ι : Type) (s : Fin k → ℝ) (l : J → List (Name r)) (w : J → ℝ) (j : J) (u : U) : Coef (ι ⊕ Σ i, Slot N (l i)) k := fun m =>
+  Sum.elim (fun _ => 0) fun p => if p.1 = j then √(w j * step s (trees (l j)) m) * vec F (l p.1) u p.2 else 0
+
+include hF in
+theorem dirs_meas (l : J → List (Name r)) (w : J → ℝ) (j : J) : Measurable (dirs F ι s l w j) := by
   refine measurable_pi_lambda _ fun m => measurable_pi_lambda _ fun p => ?_
   rcases p with p | p
   · exact measurable_const
@@ -100,14 +121,14 @@ theorem dirs_meas (l : J → List (Name r)) (w : J → ℝ) (j : J) : Measurable
     · exact measurable_const
 
 theorem dirs_kern (h0 : ∀ i, 0 < s i) (hm : StrictMono s) (l : J → List (Name r)) {w : J → ℝ} (hw : ∀ j, 0 ≤ w j) (j : J) {d : ℕ} (hd : d ≤ k) (u u' : U) :
-    meet d (dirs hF ι s l w j u) (dirs hF ι s l w j u') = w j * mono (l j) (overlap (F u) (F u'), code s d) := by
-  have e (m : Fin (k + 1)) : ∑ i, dirs hF ι s l w j u m i * dirs hF ι s l w j u' m i = w j * step s (trees (l j)) m * spins (l j) (overlap (F u) (F u')) := by
+    meet d (dirs F ι s l w j u) (dirs F ι s l w j u') = w j * mono (l j) (overlap (F u) (F u'), code s d) := by
+  have e (m : Fin (k + 1)) : ∑ i, dirs F ι s l w j u m i * dirs F ι s l w j u' m i = w j * step s (trees (l j)) m * spins (l j) (overlap (F u) (F u')) := by
     rw [Fintype.sum_sum_type, Fintype.sum_sigma, Finset.sum_eq_single j]
     · simp only [dirs, Sum.elim_inl, Sum.elim_inr, if_true, mul_zero, Finset.sum_const_zero, zero_add]
-      rw [← vec_eq hF, Finset.mul_sum]
+      rw [← vec_eq, Finset.mul_sum]
       refine Finset.sum_congr rfl fun i _ => ?_
       have := Real.mul_self_sqrt (mul_nonneg (hw j) (step_nonneg h0 hm (trees (l j)) m))
-      linear_combination (vec hF (l j) u i * vec hF (l j) u' i) * this
+      linear_combination (vec F (l j) u i * vec F (l j) u' i) * this
     · intro i _ hi
       simp [dirs, hi]
     · simp
@@ -118,7 +139,7 @@ theorem dirs_kern (h0 : ∀ i, 0 < s i) (hm : StrictMono s) (l : J → List (Nam
   split_ifs <;> ring
 
 theorem dirs_orth (l : J → List (Name r)) (w : J → ℝ) {j j' : J} (h : j ≠ j') (d : ℕ) (u u' : U) :
-    meet d (dirs hF ι s l w j u) (dirs hF ι s l w j' u') = 0 := by
+    meet d (dirs F ι s l w j u) (dirs F ι s l w j' u') = 0 := by
   refine Finset.sum_eq_zero fun m _ => ?_
   split_ifs
   · refine Finset.sum_eq_zero fun p _ => ?_
@@ -138,14 +159,14 @@ theorem coef_sq_le {κ : Type} [Fintype κ] (t : Coef κ k) (m : Fin (k + 1)) (i
   exact (Finset.single_le_sum (f := fun i => t m i * t m i) (fun i _ => mul_self_nonneg _) (Finset.mem_univ i)).trans
     (Finset.single_le_sum (f := fun m => ∑ i, t m i * t m i) (fun m _ => a m) (Finset.mem_univ m))
 
-variable {Y : Type} [MeasurableSpace Y] {M : ℕ} [DecidableEq r]
+variable {Y : Type} [MeasurableSpace Y] {M : ℕ}
 
 /-- **The perturbed system.** The sizes `V` of the perturbations are chosen. -/
 def Core.stir (S : Core ι k Y M U) (hU : ∀ u, (F u)ᵀ * F u = 1) (h0 : ∀ i, 0 < s i) (hm : StrictMono s) (l : J → List (Name r)) (V : J → ℝ)
-    (hV : ∀ j, 0 < V j) (hl : ∀ j, 0 < peak s (l j)) : Stir (ι ⊕ Σ i, Slot hF (l i)) k Y M U J where
+    (hV : ∀ j, 0 < V j) (hl : ∀ j, 0 < peak s (l j)) : Stir (ι ⊕ Σ i, Slot N (l i)) k Y M U J where
   B y m u := S.B y (fun i x => m i (.inl x)) u
   B_meas := by
-    have a : Measurable fun m : Coef (ι ⊕ Σ i, Slot hF (l i)) k => (fun i x => m i (.inl x) : Coef ι k) :=
+    have a : Measurable fun m : Coef (ι ⊕ Σ i, Slot N (l i)) k => (fun i x => m i (.inl x) : Coef ι k) :=
       measurable_pi_lambda _ fun i => measurable_pi_lambda _ fun x => (measurable_pi_apply _).comp (measurable_pi_apply i)
     exact S.B_meas.comp ((measurable_fst.fst.prodMk (a.comp measurable_fst.snd)).prodMk measurable_snd)
   a := S.a
@@ -155,20 +176,20 @@ def Core.stir (S : Core ι k Y M U) (hU : ∀ u, (F u)ᵀ * F u = 1) (h0 : ∀ i
     refine (S.grow y _ u).trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun i _ => ?_) S.C0))
     rw [mass1, mass1, Fintype.sum_sum_type]
     exact le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => abs_nonneg _)
-  t := dirs hF ι s l fun j => V j / peak s (l j)
+  t := dirs F ι s l fun j => V j / peak s (l j)
   t_meas := dirs_meas hF l _
   D := ∑ j, √(V j)
   D0 := Finset.sum_nonneg fun _ _ => Real.sqrt_nonneg _
   t_le j u m i := by
     refine (coef_sq_le _ m i).trans ?_
-    rw [dirs_kern hF h0 hm l (fun j => (div_pos (hV j) (hl j)).le) j le_rfl, show overlap (F u) (F u) = 1 from hU u, mono_split]
+    rw [dirs_kern h0 hm l (fun j => (div_pos (hV j) (hl j)).le) j le_rfl, show overlap (F u) (F u) = 1 from hU u, mono_split]
     change √(V j / peak s (l j) * peak s (l j)) ≤ _
     rw [div_mul_cancel₀ _ (hl j).ne']
     exact Finset.single_le_sum (f := fun j => √(V j)) (fun _ _ => Real.sqrt_nonneg _) (Finset.mem_univ j)
-  orth j j' h d u u' := dirs_orth hF l _ h d u u'
+  orth j j' h d u u' := dirs_orth l _ h d u u'
   V := V
   size j u := by
-    rw [dirs_kern hF h0 hm l (fun j => (div_pos (hV j) (hl j)).le) j le_rfl, show overlap (F u) (F u) = 1 from hU u, mono_split]
+    rw [dirs_kern h0 hm l (fun j => (div_pos (hV j) (hl j)).le) j le_rfl, show overlap (F u) (F u) = 1 from hU u, mono_split]
     exact div_mul_cancel₀ _ (hl j).ne'
   calm j u d ε y m u' := by
     congr 1
@@ -193,7 +214,7 @@ def Core.framed (S : Core ι k Y M U) (hU : ∀ u, (F u)ᵀ * F u = 1) (h0 : ∀
   l := l
   w j := V j / peak s (l j)
   w_pos j := div_pos (hV j) (hl j)
-  kern j _ hd u u' := dirs_kern hF h0 hm l (fun j => (div_pos (hV j) (hl j)).le) j hd u u'
+  kern j _ hd u u' := dirs_kern h0 hm l (fun j => (div_pos (hV j) (hl j)).le) j hd u u'
 
 omit [DecidableEq J] in
 /-- The total direction at the root. -/

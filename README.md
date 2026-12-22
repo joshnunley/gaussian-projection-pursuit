@@ -2,7 +2,7 @@
 
 Lean companion for Joshua Nunley's paper, [Hexagon 2612.05214](https://hexagonmath.org/abs/2612.05214).
 
-**These are partial proofs.** Lean does not certify Theorem 1 of the paper, and every result that uses Theorem 1 inherits that gap. The [proof map](PROOFS.md) goes through the paper result by result and says what is proved in Lean, what is assumed there, and what rests on the written proof alone.
+**These are partial proofs.** Lean does not certify Theorem 1 of the paper, and every result that uses Theorem 1 inherits that gap. The upper bound in Theorem 1 is proved for smooth bounded potentials. The lower bound is not. The [proof map](PROOFS.md) goes through the paper result by result and says what is proved in Lean, what is assumed there, and what rests on the written proof alone.
 
 No file contains `sorry`, an added axiom or `native_decide`. Statements that Lean does not prove appear as hypotheses of the theorems that use them, so read the hypotheses along with the conclusion.
 
@@ -27,4 +27,4 @@ python3 verify.py
 
 ## Who wrote this
 
-OpenAI Codex (GPT-6) wrote the v1.0.0 modules and the marked pressure modules added after it. Claude (Anthropic) rebuilt those modules, wrote the proof map and the verification script, and wrote the modules listed in the map in the tables under "Arrays", "Perturbation", "Finite systems", "Interpolation", "Two leaves of the reweighted tree", "Theorem 7", "Costs" and "Trimming". No human has independently reviewed the Lean files. See the paper for the research contributions.
+OpenAI Codex (GPT-6) wrote the v1.0.0 modules and the marked pressure modules added after it. Claude (Anthropic) rebuilt those modules, wrote the proof map and the verification script, and wrote the modules listed in the map in the tables under "Arrays", "Perturbation", "Finite systems", "Interpolation", "Two leaves of the reweighted tree", "Upper bound", "Theorem 7", "Costs" and "Trimming". No human has independently reviewed the Lean files. See the paper for the research contributions.

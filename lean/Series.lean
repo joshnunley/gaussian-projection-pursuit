@@ -45,6 +45,31 @@ def names (r : Type) [Fintype r] [DecidableEq r] (s : Fin k → ℝ) : ℕ → G
 
 theorem names_all (l : Good r s) : ∃ e, names r s e = l := (exists_surjective_nat (Good r s)).choose_spec l
 
+/-- The weight of a product of kernels. The weights are summable, also after multiplication by the
+bound for the derivative. -/
+def heft (r : Type) [Fintype r] [DecidableEq r] (s : Fin k → ℝ) (j : ℕ) : ℝ := (1 / 2) ^ j * (1 + steep (names r s j).1 / peak s (names r s j).1)⁻¹
+
+theorem heft_den (j : ℕ) : 1 ≤ 1 + steep (names r s j).1 / peak s (names r s j).1 := le_add_of_nonneg_right (div_nonneg (steep_nonneg _) (names r s j).2.le)
+
+theorem heft_pos (j : ℕ) : 0 < heft r s j := mul_pos (by positivity) (inv_pos.mpr (one_pos.trans_le (heft_den j)))
+
+theorem heft_le (j : ℕ) : heft r s j ≤ (1 / 2) ^ j := mul_le_of_le_one_right (by positivity) (inv_le_one_of_one_le₀ (heft_den j))
+
+theorem heft_steep (j : ℕ) : heft r s j / peak s (names r s j).1 * steep (names r s j).1 ≤ (1 / 2) ^ j := by
+  have h := heft_den (r := r) (s := s) j
+  have p : 0 < peak s (names r s j).1 := (names r s j).2
+  have e : heft r s j / peak s (names r s j).1 * steep (names r s j).1 = (1 / 2) ^ j * (steep (names r s j).1 / peak s (names r s j).1 / (1 + steep (names r s j).1 / peak s (names r s j).1)) := by
+    rw [heft]; ring
+  rw [e]
+  refine mul_le_of_le_one_right (by positivity) ((div_le_one (one_pos.trans_le h)).mpr (by linarith))
+
+theorem geom_sum (N : ℕ) : ∑ j : Fin (N + 1), (1 / 2 : ℝ) ^ (j:ℕ) ≤ 2 := by
+  rw [Fin.sum_univ_eq_sum_range (fun j => (1 / 2 : ℝ) ^ j) (N + 1)]
+  have := Summable.sum_le_tsum (f := fun j : ℕ => (1 / 2 : ℝ) ^ j) (Finset.range (N + 1)) (fun _ _ => by positivity) summable_geometric_two
+  rwa [tsum_geometric_two] at this
+
+theorem heft_sum (N : ℕ) : ∑ j : Fin (N + 1), heft r s j ≤ 2 := (Finset.sum_le_sum fun _ _ => heft_le _).trans (geom_sum N)
+
 /-- The tree that carries a given set of marks. -/
 def tree (h0 : ∀ i, 0 < s i) (h1 : ∀ i, s i < 1) (hm : StrictMono s) (ι : Type) [Fintype ι] : Bush (gauss ι) k s :=
   ((exists_trees h0 h1 hm).choose_spec.choose_spec ι).choose
@@ -90,21 +115,17 @@ namespace Series
 variable {Θ : Type} [MeasurableSpace Θ] (S : Series r s Θ)
 
 /-- The marks used at one size. -/
-abbrev Marks (N : ℕ) : Type := S.ι N ⊕ Σ j : Fin (N + 1), Slot (S.F_meas N) (names r s j).1
+abbrev Marks (N : ℕ) : Type := S.ι N ⊕ Σ j : Fin (N + 1), Slot (S.d N) (names r s j).1
 
 /-- The sizes of the perturbations. -/
-def V (N : ℕ) (j : Fin (N + 1)) : ℝ := S.g N * (1 / 2) ^ (j:ℕ)
+def V (N : ℕ) (j : Fin (N + 1)) : ℝ := S.g N * heft r s j
 
-omit [Fintype r] in
-theorem V_pos (N : ℕ) (j : Fin (N + 1)) : 0 < S.V N j := mul_pos (S.g_pos N) (by positivity)
+theorem V_pos (N : ℕ) (j : Fin (N + 1)) : 0 < S.V N j := mul_pos (S.g_pos N) (heft_pos _)
 
-omit [Fintype r] in
 theorem V_sum (N : ℕ) : ∑ j, S.V N j ≤ 2 * S.g N := by
   simp only [V, ← Finset.mul_sum]
-  rw [Fin.sum_univ_eq_sum_range (fun j => (1 / 2 : ℝ) ^ j) (N + 1), mul_comm]
-  refine mul_le_mul_of_nonneg_right ?_ (S.g_pos N).le
-  have := Summable.sum_le_tsum (f := fun j : ℕ => (1 / 2 : ℝ) ^ j) (Finset.range (N + 1)) (fun _ _ => by positivity) summable_geometric_two
-  rwa [tsum_geometric_two] at this
+  rw [mul_comm]
+  exact mul_le_mul_of_nonneg_right (heft_sum N) (S.g_pos N).le
 
 /-- The perturbed system. -/
 def sys (N : ℕ) (θ : Θ) : Stir (S.Marks N) k (S.Y N) (S.M N) (S.U N) (Fin (N + 1)) :=

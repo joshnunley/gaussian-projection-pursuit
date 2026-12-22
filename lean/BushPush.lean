@@ -1,4 +1,5 @@
 import SwayMean
+import GroveBoth
 /-! **One tree for all mark spaces.** The marks of a tree can be mapped to a factor of the mark space.
 The masses do not change, so bounds on them do not depend on the mark space. -/
 open MeasureTheory ProbabilityTheory Set Filter
@@ -28,6 +29,7 @@ def Bush.push [IsProbabilityMeasure κ'] [IsProbabilityMeasure κ''] {k : ℕ} {
   moments := c.moments
   total := c.total
   dist := c.dist
+  path := c.path
   br j a i := (e (c.br j a i)).1
   brm j := measurable_pi_lambda _ fun i => (e.measurable.comp ((measurable_pi_apply i).comp (c.brm j))).fst
   share i j a l h := by rw [c.share i j a l h]
@@ -36,7 +38,7 @@ def Bush.push [IsProbabilityMeasure κ'] [IsProbabilityMeasure κ''] {k : ℕ} {
     have hπ : MeasurePreserving (fun x => (e x).1) κ κ' := measurePreserving_fst.comp he
     have pκ : IsProbabilityMeasure κ := by rw [← (he.symm e).map_eq]; exact Measure.isProbabilityMeasure_map e.symm.measurable.aemeasurable
     obtain ⟨d, h1, h2, h3, h4, h5, h6, ⟨E, h7, h8, h9⟩, h10, h11⟩ := c.run (hb.comp hπ) (hf.comp hπ.measurable)
-    refine ⟨d, h1, h2, h3, h4, h5.trans (value_comp hb hπ k s hs hf), h6, ⟨E, h7, h8, fun z hz => ?_⟩, fun h => h10 fun z => h _, Twofold.comp hb hπ hs hf h11⟩
+    refine ⟨d, h1, h2, h3, h4, h5.trans (value_comp hb hπ k s hs hf), h6, ⟨E, h7, h8, fun z hz => ?_⟩, fun h => h10 fun z => h _, Twofold.comp hb hπ hs hf h11.1, Allfold.comp hb hπ hs hf h11.2⟩
     obtain ⟨π, q⟩ := h9 z hz
     exact ⟨π, q.level, fun i v => by
       have := q.read i v

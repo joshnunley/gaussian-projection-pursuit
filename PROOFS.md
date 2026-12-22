@@ -6,11 +6,11 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 
 | Result in the paper | Proved in Lean | Not proved in Lean |
 |---|---|---|
-| **Theorem 1**, marked pressure formula | The final comparison: convergence in mean and almost surely follows from the inputs listed below | Those inputs, for the actual random frames. **Theorem 1 is not certified** |
-| **Lemma 2**, matrix support | The inverse price equations, the sign for two inverse pairs, the reverse equations and the cost identity | The finite spin minimization and its duality |
-| **Lemma 3**, synchronized arrays | Positivity and ultrametricity from the Ghirlanda–Guerra identities. Subsequential limits of overlap arrays are synchronized when the identities hold up to errors that tend to zero. Convergence under refinement. For every sequence of finite systems with bounded row changes and a base energy on a marked tree, the perturbed systems have synchronized limits along a common subsequence, for almost every choice of amplitudes | That the systems of Section 3 are of this form |
-| **Lemma 4**, observation response | Replica identities with shared disorder, the change of measure on finite cascades, and the response from the one-row and two-row tests | The Gaussian encodings of the actual system, and the limit of the two-path recursion |
-| **Lemma 5**, tangent equation | The horizontal integration by parts on the frame, and the price from the three-replica identity | The limiting stationarity identity for the random Hamiltonian |
+| **Theorem 1**, marked pressure formula | The upper bound for the mean log normalizer, for smooth bounded potentials and independent marks, at every step path. See [Upper bound](#upper-bound). Separately, the final comparison: convergence in mean and almost surely follows from the inputs listed below | The lower bound, general Lipschitz potentials, and almost sure convergence for the actual random frames. **Theorem 1 is not certified** |
+| **Lemma 2**, matrix support | The inverse price equations, the sign for two inverse pairs, the reverse equations and the cost identity. The supporting pair of every step path. The bound for a linear field on a frame, with its limit in the form of the paper, uniformly over the trees | The finite spin minimization and its duality |
+| **Lemma 3**, synchronized arrays | Positivity and ultrametricity from the Ghirlanda–Guerra identities. Subsequential limits of overlap arrays are synchronized when the identities hold up to errors that tend to zero. Convergence under refinement. For every sequence of finite systems with bounded row changes and a base energy on a marked tree, the perturbed systems have synchronized limits along a common subsequence, for almost every choice of amplitudes. The interpolated systems of Section 3 are of this form | Nothing that the upper bound needs. The systems with one more coordinate are not treated |
+| **Lemma 4**, observation response | The comparison of one row with its version on the tree, for tests with any number of replicas, and its limit for the systems of Section 3. Replica identities with shared disorder, the change of measure on finite cascades, and the response from the one-row and two-row tests | The increment of the log normalizer when a row is added, in the limit |
+| **Lemma 5**, tangent equation | The horizontal integration by parts on the frame, the limiting stationarity identity for the systems of Section 3, and the price of the limit path | Nothing for smooth potentials |
 | **Lemma 6**, increment on a frame | Nothing specific | Written |
 | **Theorem 7**, feasible laws | The whole theorem, in the form of the paper, given Theorem 1: almost surely the possible weak limits are exactly the laws with $I_{S,K}(\nu)\le V(S,K)$ for every schedule and compatible price, and each is approached along the full sequence. See [Theorem 7](#theorem-7) | Theorem 1 |
 | **Lemma 8**, trimming | The whole lemma, with no unproved input. See [Trimming](#trimming) | Nothing |
@@ -75,7 +75,7 @@ The input of `Old.synchronized` comes from these steps. The hypotheses are colle
 | The limits keep the law of the tree overlap | `Series.limit_tree` in [SeriesTree](lean/SeriesTree.lean) |
 | The perturbations change the mean log normalizer by at most a multiple of their total variance | `Series.level_near` in [SeriesFree](lean/SeriesFree.lean) |
 
-It is not yet proved that the interpolated systems of Section 3 are sequences of this form.
+The interpolated systems of Section 3 are sequences of this form, see the next tables.
 
 **Interpolation.** Section 3 exchanges one Gaussian input for another in the lemmas on rows and coordinates. The next modules do this for a smooth potential of finitely many inputs, with any number of replicas.
 
@@ -95,6 +95,61 @@ It is not yet proved that the interpolated systems of Section 3 are sequences of
 | Drawing the leaves first and the states afterwards | [LeafDraws](lean/LeafDraws.lean) |
 | A replica average of a function of the common depths, times a function of the marks and states of two draws, as an average over the masses alone | `Bush.average` in [Turned](lean/Turned.lean) |
 | If one part of the energy does not involve the state, its marks separate from the rest | `pair_split` and `pair_product` in [PairSplit](lean/PairSplit.lean), with [Mute](lean/Mute.lean) |
+
+### Upper bound
+
+`pressure_upper` in [UpperBound](lean/UpperBound.lean) says the following. Let $h$ be a bounded potential with three bounded derivatives in the scores, let the marks be independent with any law $\nu$, let the frames have rotation invariant laws, and let the number of rows divided by the dimension tend to $\alpha$. Then for every step path $q$ and every $\varepsilon>0$, for all large $N$,
+
+$$\tfrac1N\,\mathbb E\log Z_N\le A(q)+\alpha\Phi(q)+\varepsilon .$$
+
+There is no unproved input. The path and its cost are those of `Law.Path`, and the row term is the recursion `Law.chain` averaged over the marks. In the proof the trees get finer along the sequence, and the sizes are chosen after the trees.
+
+**Systems of Section 3.** One system has rows that interpolate between the frame and the tree, and a Gaussian field on the frame with independent marks on the tree.
+
+| Step | File |
+|---|---|
+| The kernels of the perturbation on such systems | [GramPoly](lean/GramPoly.lean) |
+| Pairs of leaves on a tree with marks of two kinds | [Grove](lean/Grove.lean), [GroveBoth](lean/GroveBoth.lean) |
+| One row against its version on the tree, for smooth tests of any number of replicas | `Rung` and the tests in [Coin](lean/Coin.lean), [Rung](lean/Rung.lean), [RungTest](lean/RungTest.lean), [RungFree](lean/RungFree.lean), [RungPush](lean/RungPush.lean), [RungMany](lean/RungMany.lean) |
+| The interpolated systems, with their covariances and derivatives | [Rig](lean/Rig.lean), [RigCore](lean/RigCore.lean), [RigRow](lean/RigRow.lean) |
+| They form a sequence to which Lemma 3 applies | [RigSeries](lean/RigSeries.lean), [SeriesFit](lean/SeriesFit.lean) |
+| One perturbed system with any subset of its rows, and Lemma 4 for it | `Scene.compare` in [Scene](lean/Scene.lean), with [TurnedAll](lean/TurnedAll.lean) and [CropSplit](lean/CropSplit.lean) |
+| Averages over two or three replicas as integrals over the ultrametric clock | [Track](lean/Track.lean), [TrackAvg](lean/TrackAvg.lean) |
+
+**Lemma 5.** The tangent identity comes from rotations of the frame, applied to a finite system and then to the limits.
+
+| Step | File |
+|---|---|
+| Rotation of the frame in one system | [Plain](lean/Plain.lean), [PlainPart](lean/PlainPart.lean), [PlainTurn](lean/PlainTurn.lean), [SceneTurn](lean/SceneTurn.lean) |
+| The identity for one system, with its error | [SceneTangent](lean/SceneTangent.lean), [SceneNear](lean/SceneNear.lean) |
+| Monotone matrix paths: selection of a convergent subsequence, and paths as covariances along the branches of a tree | [Helly](lean/Helly.lean), [LanesMono](lean/LanesMono.lean), [Climb](lean/Climb.lean) |
+| Sequences on finer and finer trees, and their limits | [Sheeted](lean/Sheeted.lean), [March](lean/March.lean), [Settle](lean/Settle.lean), [Settled](lean/Settled.lean) |
+| The identity for the limit paths, and the resulting supporting pair | [MarchTrace](lean/MarchTrace.lean), [MarchTangent](lean/MarchTangent.lean), [MarchPair](lean/MarchPair.lean) |
+
+**The derivative along the interpolation.**
+
+| Step | File |
+|---|---|
+| The derivative of a log normalizer when one Gaussian input is exchanged for another whose diagonal covariance may differ | [Swing](lean/Swing.lean), [SwingRise](lean/SwingRise.lean) |
+| The same for the systems above | [SceneSwing](lean/SceneSwing.lean), [SceneFlow](lean/SceneFlow.lean), [SceneSeries](lean/SceneSeries.lean) |
+| Its limit has the sign needed for the upper bound | [SceneChord](lean/SceneChord.lean), `Settled.pull_limit` in [MarchSlope](lean/MarchSlope.lean) |
+| The choice of trees, sizes and amplitudes, and the inequality between the two ends | `Plan.change_le` in [Plan](lean/Plan.lean) |
+
+**The two ends.**
+
+| Step | File |
+|---|---|
+| Uniqueness of the rotation invariant law on frames | `Rotation.unique` in [FrameUnique](lean/FrameUnique.lean) |
+| Gaussian integrals with a quadratic exponent, and the frame of a Gaussian array | [GaussTilt](lean/GaussTilt.lean), [GaussQuad](lean/GaussQuad.lean), [Polar](lean/Polar.lean) |
+| A linear field on a frame against the Gaussian integral, with the event that the normalized Gram matrix is close to the identity | [FrameField](lean/FrameField.lean), [TightEvent](lean/TightEvent.lean) |
+| The Gaussian recursion on the tree and its log determinants | [QuadStep](lean/QuadStep.lean), [QuadTree](lean/QuadTree.lean) |
+| Sums over the levels of a tree as the integrals in the paper, and the limit of the bound | [TreeSum](lean/TreeSum.lean), [FieldValue](lean/FieldValue.lean), `Fits.cap_tendsto` in [FieldLimit](lean/FieldLimit.lean) |
+| The end where rows and frame separate, and the end with the original rows | [SceneEnd](lean/SceneEnd.lean), [SceneRows](lean/SceneRows.lean) |
+| The supporting pair of a step path | `Fits.exists_price` in [StepPrice](lean/StepPrice.lean) |
+| Finer and finer trees that contain the jumps of a step path | [TreeGrid](lean/TreeGrid.lean) |
+| The row term on a tree as the recursion of the paper, and its independence of the tree | [TreeChain](lean/TreeChain.lean), [StepMatch](lean/StepMatch.lean), [PathTree](lean/PathTree.lean) |
+
+### Other inputs
 
 **Cascades.** [LeafTree](lean/LeafTree.lean) and [LeafLaw](lean/LeafLaw.lean) build finite trees with a bounded terminal potential. [LeafValue](lean/LeafValue.lean) and [LeafInvariant](lean/LeafInvariant.lean) compute the change of normalizer and show that the depths keep their joint law under the tilt. [PathRecipe](lean/PathRecipe.lean) and [PathTransfer](lean/PathTransfer.lean) give the law of two paths sampled under the same disorder.
 

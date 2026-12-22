@@ -31,7 +31,7 @@ theorem err_meas [Nonempty Θ] (e N : ℕ) : Measurable (S.err e N) := by
 
 /-- The bound for the relative error. -/
 def rate (e : ℕ) (a : ℝ) (N : ℕ) : ℝ :=
-  (S.g N)⁻¹ * (4 * √(S.g N * (1 / 2) ^ e) + 3 * (2 * (exists_trees S.h0 S.h1 S.hm).choose + 6 * S.b N + 30 * √(S.g N)) / a + 10 * (S.g N * (1 / 2) ^ e) * a)
+  (S.g N)⁻¹ * (4 * √(S.g N * heft r s e) + 3 * (2 * (exists_trees S.h0 S.h1 S.hm).choose + 6 * S.b N + 30 * √(S.g N)) / a + 10 * (S.g N * heft r s e) * a)
 
 theorem err_at (e N : ℕ) (θ : Θ) {a : ℝ} (ha : 0 < a) (ha' : a ≤ 1 / 2) : ∫⁻ x, S.err e N (θ, x) ∂amps ≤ ENNReal.ofReal (S.rate e a N) := by
   unfold err
@@ -63,14 +63,13 @@ theorem err_at (e N : ℕ) (θ : Θ) {a : ℝ} (ha : 0 < a) (ha' : a ≤ 1 / 2) 
     linarith
   · simp
 
-omit [Fintype r] in
-theorem rate_tendsto (e : ℕ) (a : ℝ) : Tendsto (S.rate e a) atTop (𝓝 (10 * (1 / 2) ^ e * a)) := by
+theorem rate_tendsto (e : ℕ) (a : ℝ) : Tendsto (S.rate e a) atTop (𝓝 (10 * heft r s e * a)) := by
   have g1 := S.grow.inv_tendsto_atTop
   have g2 := (Real.tendsto_sqrt_atTop.comp S.grow).inv_tendsto_atTop
-  have t : Tendsto (fun N => 4 * √((1 / 2) ^ e) * (√(S.g N))⁻¹ + 3 / a * (2 * (exists_trees S.h0 S.h1 S.hm).choose * (S.g N)⁻¹ + 6 * (S.b N / S.g N) + 30 * (√(S.g N))⁻¹) + 10 * (1 / 2) ^ e * a) atTop
-      (𝓝 (4 * √((1 / 2) ^ e) * 0 + 3 / a * (2 * (exists_trees S.h0 S.h1 S.hm).choose * 0 + 6 * 0 + 30 * 0) + 10 * (1 / 2) ^ e * a)) :=
+  have t : Tendsto (fun N => 4 * √(heft r s e) * (√(S.g N))⁻¹ + 3 / a * (2 * (exists_trees S.h0 S.h1 S.hm).choose * (S.g N)⁻¹ + 6 * (S.b N / S.g N) + 30 * (√(S.g N))⁻¹) + 10 * heft r s e * a) atTop
+      (𝓝 (4 * √(heft r s e) * 0 + 3 / a * (2 * (exists_trees S.h0 S.h1 S.hm).choose * 0 + 6 * 0 + 30 * 0) + 10 * heft r s e * a)) :=
     ((g2.const_mul _).add ((((g1.const_mul _).add (S.small.const_mul _)).add (g2.const_mul _)).const_mul _)).add tendsto_const_nhds
-  have z : 4 * √((1 / 2) ^ e) * 0 + 3 / a * (2 * (exists_trees S.h0 S.h1 S.hm).choose * 0 + 6 * 0 + 30 * 0) + 10 * (1 / 2) ^ e * a = 10 * (1 / 2) ^ e * a := by ring
+  have z : 4 * √(heft r s e) * 0 + 3 / a * (2 * (exists_trees S.h0 S.h1 S.hm).choose * 0 + 6 * 0 + 30 * 0) + 10 * heft r s e * a = 10 * heft r s e * a := by ring
   rw [z] at t
   refine t.congr fun N => ?_
   have g0 := S.g_pos N
@@ -81,7 +80,7 @@ theorem rate_tendsto (e : ℕ) (a : ℝ) : Tendsto (S.rate e a) atTop (𝓝 (10 
     rw [sq]; exact this
   have q' : (S.g N)⁻¹ * S.g N = 1 := inv_mul_cancel₀ g0.ne'
   rw [rate, Real.sqrt_mul g0.le, ← q]
-  linear_combination (-(10 * (1 / 2) ^ e * a)) * q'
+  linear_combination (-(10 * heft r s e * a)) * q'
 
 /-- **The errors tend to zero in mean.** -/
 theorem err_tendsto [Nonempty Θ] (τ : Measure Θ) [IsProbabilityMeasure τ] (e : ℕ) : Tendsto (fun N => ∫⁻ w, S.err e N w ∂τ.prod amps) atTop (𝓝 0) := by
@@ -93,10 +92,10 @@ theorem err_tendsto [Nonempty Θ] (τ : Measure Θ) [IsProbabilityMeasure τ] (e
     · exact ⟨ε.toReal, ENNReal.toReal_pos hε.ne' h, ENNReal.ofReal_toReal_le⟩
   set a := min (1 / 2) (δ / 20) with ha
   have a0 : 0 < a := lt_min (by norm_num) (by positivity)
-  have l : 10 * (1 / 2 : ℝ) ^ e * a < δ := by
-    have p : (1 / 2 : ℝ) ^ e ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+  have l : 10 * heft r s e * a < δ := by
+    have p : heft r s e ≤ 1 := (heft_le e).trans (pow_le_one₀ (by norm_num) (by norm_num))
     have : a ≤ δ / 20 := min_le_right _ _
-    have : (1 / 2 : ℝ) ^ e * a ≤ 1 * a := mul_le_mul_of_nonneg_right p a0.le
+    have : heft r s e * a ≤ 1 * a := mul_le_mul_of_nonneg_right p a0.le
     linarith
   filter_upwards [(S.rate_tendsto e a).eventually (gt_mem_nhds l)] with N hN
   rw [lintegral_prod _ (S.err_meas e N).aemeasurable]
@@ -107,15 +106,15 @@ theorem err_tendsto [Nonempty Θ] (τ : Measure Θ) [IsProbabilityMeasure τ] (e
 variable [MeasurableSpace (Mat r)] [BorelSpace (Mat r)] [SecondCountableTopology (Mat r)]
 
 theorem defect_err {e N : ℕ} (h : e < N + 1) {w : Θ × (ℕ → ℝ)} (hw : ∀ i, w.2 i ∈ Ioc (1:ℝ) 2) {n : ℕ} (i : Fin n) (f : (Fin n × Fin n → Block r) →ᵇ ℝ) :
-    ENNReal.ofReal |defect (S.law N w : Measure (Sheet (Block r))) (mono (names r s e).1) i f| ≤ ENNReal.ofReal (‖f‖ * (peak s (names r s e).1 * 2 ^ e)) * S.err e N w := by
+    ENNReal.ofReal |defect (S.law N w : Measure (Sheet (Block r))) (mono (names r s e).1) i f| ≤ ENNReal.ofReal (‖f‖ * (peak s (names r s e).1 * (heft r s e)⁻¹)) * S.err e N w := by
   have d := (S.sys N w.1).defect_le (S.tr N) (S.ρ N) (S.ν N) (S.whole N) (S.fr N w.1) (fun j => w.2 j) ⟨e, h⟩ (hw _) i f
   refine d.trans (le_of_eq ?_)
   have g0 := S.g_pos N
   have p0 := (names r s e).2
-  rw [err, dif_pos h, ← mul_assoc, ← ENNReal.ofReal_mul (mul_nonneg (norm_nonneg _) (by positivity))]
+  have w0 := heft_pos (r := r) (s := s) e
+  rw [err, dif_pos h, ← mul_assoc, ← ENNReal.ofReal_mul (mul_nonneg (norm_nonneg _) (mul_nonneg p0.le (inv_nonneg.mpr w0.le)))]
   congr 2
-  change ‖f‖ / (S.g N * (1 / 2) ^ e / peak s (names r s e).1) = _
-  rw [div_pow, one_pow]
+  change ‖f‖ / (S.g N * heft r s e / peak s (names r s e).1) = _
   field_simp
 
 /-- **Limits of the overlap arrays.** -/
@@ -128,7 +127,7 @@ theorem exists_limit {w : Θ × (ℕ → ℝ)} (hw : ∀ i, w.2 i ∈ Ioc (1:ℝ
   by_cases hl : 0 < peak s l
   · obtain ⟨e, he⟩ := names_all (⟨l, hl⟩ : Good r s)
     have big : ∀ᶠ n in atTop, e < φ (ψ n) + 1 := ((hφ.comp hψ.tendsto_atTop).eventually_ge_atTop e).mono fun n hn => Nat.lt_succ_of_le hn
-    have z := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal (‖f‖ * (peak s (names r s e).1 * 2 ^ e))) ((h e).comp hψ.tendsto_atTop) (Or.inr ENNReal.ofReal_ne_top)
+    have z := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal (‖f‖ * (peak s (names r s e).1 * (heft r s e)⁻¹))) ((h e).comp hψ.tendsto_atTop) (Or.inr ENNReal.ofReal_ne_top)
     rw [mul_zero] at z
     have u : Tendsto (fun n => ENNReal.ofReal |defect (S.law (φ (ψ n)) w : Measure (Sheet (Block r))) (mono l) i f|) atTop (𝓝 0) := by
       refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds z (Eventually.of_forall fun _ => bot_le) (big.mono fun n hn => ?_)
