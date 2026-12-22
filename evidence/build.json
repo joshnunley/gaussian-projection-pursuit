@@ -4,7 +4,12 @@
   "Ancestor.lean": "9216d87a230433c5c8b379dee32d514754e03cd8633abb9b59ed0da2ffbf6741",
   "Approach.lean": "d29156cd5151cb8487f9574397bf9a8fb2d54f6eacabe98360db33b649c571cf",
   "Arrival.lean": "b85a5db3eaa6267b857e3a005427c8f5d9a47fe38acc85282599aa9f3e10a838",
+  "Averages.lean": "7b9651ecd3040b32cd44192c9c5e1c5f0d1d1996fcf84b5236a81d1649c27272",
   "Avg.lean": "5ecaa488003c088a2ceb12c339284289b6d989aa3e1cb0d78e0cf42804cd9353",
+  "Blend.lean": "d51649bcdc1d6753a0482ad845d75342c66f2f3a389f74df0da4f56b69d66a68",
+  "BlendFlow.lean": "b2997cbef89e55acf274fddb836085d1740ae65fe6b23aad07a0873056aafd6c",
+  "BlendPart.lean": "878dc2d35205661913486ce9f9a706b6858f56322d57335aadb67c45af0a3d63",
+  "BlendRise.lean": "8d33ee960b45a0c5b0c80313173118959b997d31d05254d9e998c9df451ac19a",
   "Branch.lean": "6735e4b8d518f1d8bc3fc2a705250876c1ca57da1400ad22dec7b0d979e8607c",
   "BranchLaw.lean": "d59fa49ebae9779ed63add3b997f4b7d355dfc21b7b9a33cc8abc66cb1e0f248",
   "BranchLog.lean": "335b1b41dd78914c184ae271d2661f961817a32fc9f3d43e196ba0cf191eefca",
@@ -273,6 +278,7 @@
   "StirMake.lean": "16dcf171fc2b1c2fb4b3e7b44d745eab815fd3d3a4d36dd63c6bc13db55f5a60",
   "StirMiss.lean": "46aa15c420fe387f8bc0fecdbeedcadea270ae05ed402c56ee5b05dbd624b37c",
   "StirProbe.lean": "05df2930588c177543990d42c1b8520e338644647b10e8f952a8cdcdf88b0f55",
+  "Swap.lean": "590865cffaa50e0f79576ccc095d6da79e24f9a3b4e2db0fcc9012dff1d1caf4",
   "Sway.lean": "18619c5b59208b39ec1ac3b76c2419784731c5179ac8f4b3d41dc00102b9ccaa",
   "SwayMean.lean": "c09d2a5dde52bf431591d7e21a4b5caf0b02fc008c29308c8ba416a08b852132",
   "TailProduct.lean": "3e827e3312cda3d3317f923438b635d1a108b7b7134fc66a291fad01079ca055",
@@ -307,7 +313,7 @@
   "lake-manifest.json": "15f5fb3157e55e89b37c53dc058c18fb5ac56679e0ac623c47a3a21fb6b53f34",
   "lakefile.toml": "161b0fad8cc896161d3def4ff9a06e65004b9248fe7353b2ee3c1c05e8971efe",
   "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-  "modules.txt": "5f0fa3a4acbee49c6c7ca85c90c77f8d7bb399b419b286c807261d21413599e0"
+  "modules.txt": "5760b4e1f126cd335f9ad394de79549cab1a7f1888fd298505700df1e5beda6b"
  },
  "output": {
   "Triangle": "'Projection.Ordered.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
@@ -612,6 +618,12 @@
   "Series": "'Projection.Gibbs.Series.err' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Stir.dull' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
   "SeriesLimit": "'Projection.Gibbs.Series.err_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Series.exists_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
   "SeriesTree": "'Projection.Gibbs.Stir.arr_integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Series.limit_tree' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
-  "SeriesFree": "'Projection.Gibbs.Series.level_near' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  "SeriesFree": "'Projection.Gibbs.Series.level_near' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "Blend": "'Projection.Gibbs.Blend.gibbs_bdd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Blend.pair_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "BlendPart": "'Projection.Gibbs.Energy.exp_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Blend.parts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Blend.slope_abs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "BlendFlow": "'Projection.Gibbs.Blend.Nice.avg_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Blend.Nice.avg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "BlendRise": "'Projection.Gibbs.Blend.total' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Blend.free_total' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "Averages": "'Projection.Gibbs.draw_sub' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Energy.av_some' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Energy.av_next' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Energy.av_compare' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "Swap": "'Projection.Gibbs.grow_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Blend.Even.level_near' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Blend.Even.free_near' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Blend.off_compare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Gibbs.Blend.level_grow' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
  }
 }

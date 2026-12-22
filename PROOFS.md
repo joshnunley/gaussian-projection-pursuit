@@ -77,6 +77,15 @@ The input of `Old.synchronized` comes from these steps. The hypotheses are colle
 
 It is not yet proved that the interpolated systems of Section 3 are sequences of this form.
 
+**Interpolation.** Section 3 exchanges one Gaussian input for another in the lemmas on rows and coordinates. The next modules do this for a smooth potential of finitely many inputs, with any number of replicas.
+
+| Step | File |
+|---|---|
+| The two inputs rotated into each other, and the slope of a replica average in the angle | [Blend](lean/Blend.lean), [BlendPart](lean/BlendPart.lean), [BlendFlow](lean/BlendFlow.lean) |
+| The change of a replica average and of the mean log normalizer as integrals over the angle | `Blend.total` and `Blend.free_total` in [BlendRise](lean/BlendRise.lean) |
+| Rules for replica averages, and the comparison of two energies at bounded distance | [Averages](lean/Averages.lean) |
+| If the two covariances agree on the diagonal, both changes are at most a multiple of the mean distance of the covariances at two replicas | `Even.level_near` and `Even.free_near` in [Swap](lean/Swap.lean) |
+
 **Cascades.** [LeafTree](lean/LeafTree.lean) and [LeafLaw](lean/LeafLaw.lean) build finite trees with a bounded terminal potential. [LeafValue](lean/LeafValue.lean) and [LeafInvariant](lean/LeafInvariant.lean) compute the change of normalizer and show that the depths keep their joint law under the tilt. [PathRecipe](lean/PathRecipe.lean) and [PathTransfer](lean/PathTransfer.lean) give the law of two paths sampled under the same disorder.
 
 **Observations.** [Insertion](lean/Insertion.lean) and [Replica](lean/Replica.lean) pass from fixed replica moments to the shared normalizer and its logarithm. [ResponseLimit](lean/ResponseLimit.lean) identifies the limiting response entry in any joint weak limit satisfying its tests.

@@ -301,3 +301,9 @@ Series.lean
 SeriesLimit.lean
 SeriesTree.lean
 SeriesFree.lean
+Blend.lean
+BlendPart.lean
+BlendFlow.lean
+BlendRise.lean
+Averages.lean
+Swap.lean
