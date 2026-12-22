@@ -66,6 +66,8 @@
   "FrameIntegral.lean": "db0fcca14694e6e201d2a9c64e7f82bcd4c1a7d5c637c4e17c19b48af363cc1f",
   "FrameOrbit.lean": "19bd1a4e6ce3a0056b75ea74cd8fb30ecb20043e0a17cb9643da12c94a337bce",
   "Fresh.lean": "202662aee6d376a7287ebb4abe86ba5b7988ac65b038c3a3bc5ef78babfb4f95",
+  "GaussConc.lean": "cec4e65ea7d0b6e0fb38b3aabee42dcb2237c36aa1b215931b143da162969ff0",
+  "GaussJensen.lean": "82d6747f9525baa7f7327dbb48de649df9f757993be3a5fcb709e0e7e7ad4fe7",
   "GaussianTest.lean": "a35bc0b696d7cade2c6000ba9e380c8b65beb4fe2330050e2479296dd9689b16",
   "Genealogy.lean": "7bae2fc213014081ebceb8d4d285d8f0d2adbc4bee6a2f0ef5a93de3a13968af",
   "Gradient.lean": "9fae5a7f7c711d3f8705bdbae5d552c66ecfa850d9c2a8546e1080395177d7e9",
@@ -164,6 +166,7 @@
   "Replica.lean": "0d3f8982aa23687f0ebc231c07fd73e76662d4899a3668d7ddb5c843854748a5",
   "Response.lean": "06f5c3b448df26dbef69517d082d7ae85b9839d05e949cb6cc559fb4f14c6219",
   "ResponseLimit.lean": "35ba79f2d70f734437dfa1f67c3755673d9b9c9263b9f70b1c4782ac97741a8a",
+  "Retain.lean": "758ad3343759ebb17af3acbcea7e13fb023f1f218e52108cf24e8eed9b8a2b35",
   "RightLimits.lean": "17504df39bbeea77d755ff3403792363dcdbdb4aeb19b64c1ce26b80c0e10168",
   "RowCount.lean": "ccd8cac44a8d4329aa96bd5452e23584e0b0b7ceee812ba3202c5fb6a4141640",
   "RowCovariance.lean": "23ad0ae121c17fdd733899aa06b12fdd30cffe163fdbc80be13ff03477bed800",
@@ -187,6 +190,7 @@
   "SignSeeds.lean": "4157532d8daa6f2dc38eaf728fbe6b36ef69eb5d20260fb21bd1dbcae9aaf05d",
   "SignTree.lean": "c5d080dc919403acfc5297bfd26efa81d215d672bf8f8141183a923aa7b47800",
   "SignTrial.lean": "de23bfa568ed23b03df130cebc8e8e93d317e0ecf26203b2427f5e0118dab072",
+  "SoftCouple.lean": "f049be48bc84de1cb754c0c8fb4c48768a5f7cecffc493db9c9f66fce6925fc2",
   "SortPoints.lean": "37cccafd8dbf3aaf322cc3ac581004a96f4f83c454354f24f84023a4885c8e58",
   "SplitRow.lean": "f53b4ec40ec926426570d03093406b541b19005465fde62c190ab289986a67ed",
   "TailProduct.lean": "3e827e3312cda3d3317f923438b635d1a108b7b7134fc66a291fad01079ca055",
@@ -199,6 +203,14 @@
   "TreeMass.lean": "406cbe5e8620631c31c76848b39051192ecd4365df12435aeaee3f025d40c4d1",
   "TrialSupport.lean": "cd05600225b4a7f207735171495bfb86a75f673d2636f6868fd5fb637d1b7e45",
   "Triangle.lean": "782b9163d10403e07cd7d1f2542cfe2e2ff28aeaffe82587a1324169b89ed0e9",
+  "TrimCount.lean": "b3a3ffb7fd9487163827969759598df56cc7c0bf001d8da2a33cba1139fd05c8",
+  "TrimFrames.lean": "994c5bce1829ef3a676a00f54697054e9800a12aa115a6e6164e521a66d2d2b2",
+  "TrimRefit.lean": "161802ea66af849865cabe30eee8b129fdb25ecd761c1021b5783e07c7866775",
+  "TrimRows.lean": "26468ba1c29c85e414f9ef8e9ee152926ed7743516c19c88e8ae0687c7d60626",
+  "TrimSelect.lean": "9261c62a417c1f584edc9f80a43bf2d7583b752ee0627c0e98f8db78b05ffccb",
+  "TrimTail.lean": "811e46660e21d39170b4dfae341472f05cc7c34496c274b7084e5a914dc7fcf6",
+  "Trimming.lean": "f7aab82c9f67c24338469ddfec1241a15751558cc78922e62e07a9a06bf77237",
+  "Wass.lean": "3ab9ac6c070d33dfa32b0d1008af5b1be295fd9b9cee517092b8201f9133335a",
   "WeakClock.lean": "cd044263ce76221cbb0fa3aaff2f112c9d122d4dc5f3f69564fdbc9b7e50aa96",
   "WeakEdges.lean": "6c877ed5a4811efe29d4e98da244aca0e73d5ea1a644b832a6021612e84c7cba",
   "WeakEquation.lean": "18a2032ab6f812ec000f0c6c12c0bfcb723029ba9a2268fcd0dc615cdaf3c044",
@@ -208,7 +220,7 @@
   "lake-manifest.json": "15f5fb3157e55e89b37c53dc058c18fb5ac56679e0ac623c47a3a21fb6b53f34",
   "lakefile.toml": "161b0fad8cc896161d3def4ff9a06e65004b9248fe7353b2ee3c1c05e8971efe",
   "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
-  "modules.txt": "5f32810103c84a69456a86612e2408deffce810d131b43b52bfa14f951b4a136"
+  "modules.txt": "d60dd69aa099d89ac25dba0b4c633d5766e212d6ee392a4fc222c830a8842384"
  },
  "output": {
   "Triangle": "'Projection.Ordered.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
@@ -414,6 +426,18 @@
   "PathPosterior": "'Projection.Cascade.Path.posterior' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Cascade.Path.Read.posterior_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
   "PathValue": "'Projection.Cascade.Path.Read.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Cascade.Path.observable_meas' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Cascade.Path.Read.gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
   "PathRecipe": "'Projection.Cascade.Path.Recipe.readable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Cascade.Path.Recipe.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
-  "PathTransfer": "'Projection.Clock.Sign.Refinement.paired' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  "PathTransfer": "'Projection.Clock.Sign.Refinement.paired' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "GaussJensen": "'Projection.Law.jensen_exp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.lintegral_exp_dual' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "GaussConc": "'Projection.Law.smooth_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.mollify' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.gaussian_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "Wass": "'Projection.Law.W2sq_emp_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.exists_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.W2_emp_change' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.W2sq_emp_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "SoftCouple": "'Projection.Law.rest_add' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.soft_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "Retain": "'Projection.Law.exists_cells' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.tail_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.near_fit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "TrimCount": "'Projection.Law.keeps_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.exists_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "TrimSelect": "'Projection.Law.select' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "TrimRows": "'Projection.Law.rows_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.rows_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.fitted_edist' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.fitted_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "TrimRefit": "'Projection.Law.fit_change' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.refit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "TrimTail": "'Projection.Law.mark_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.fit_tails' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "Trimming": "'Projection.Law.refit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.fit_rate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.trimming' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "TrimFrames": "'Projection.Law.proj_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Projection.Law.trimming_frames' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
  }
 }

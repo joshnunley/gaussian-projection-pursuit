@@ -202,3 +202,15 @@ PathPosterior.lean
 PathValue.lean
 PathRecipe.lean
 PathTransfer.lean
+GaussJensen.lean
+GaussConc.lean
+Wass.lean
+SoftCouple.lean
+Retain.lean
+TrimCount.lean
+TrimSelect.lean
+TrimRows.lean
+TrimRefit.lean
+TrimTail.lean
+Trimming.lean
+TrimFrames.lean
