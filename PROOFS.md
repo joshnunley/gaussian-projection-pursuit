@@ -12,9 +12,11 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 | **Lemma 4**, observation response | Replica identities with shared disorder, the change of measure on finite cascades, and the response from the one-row and two-row tests | The Gaussian encodings of the actual system, existence of the ranked Poisson process, and the limit of the two-path recursion |
 | **Lemma 5**, tangent equation | The horizontal integration by parts on the frame, and the price from the three-replica identity | The limiting stationarity identity for the random Hamiltonian |
 | **Lemma 6**, increment on a frame | Nothing specific | Written |
-| **Theorem 7**, feasible laws | Given Theorem 1: almost surely the possible weak limits are exactly the laws that pass the maximum tests, and each is approached along the full sequence. See [Theorem 7](#theorem-7) | Theorem 1 itself, and that the maximum tests are the price inequalities, which is (21) with (22) |
-| **Lemma 8**, trimming | The whole lemma, with no unproved input. See [Laws and their costs](#laws-and-their-costs) | Nothing |
-| Equations (18)–(23), costs and cooling | Existence of the value at zero temperature, and that it bounds the averages over all frames | The transport cost, (20), (21), and the control formula (22) |
+| **Theorem 7**, feasible laws | The whole theorem, in the form of the paper, given Theorem 1: almost surely the possible weak limits are exactly the laws with $I_{S,K}(\nu)\le V(S,K)$ for every schedule and compatible price, and each is approached along the full sequence. See [Theorem 7](#theorem-7) | Theorem 1 |
+| **Lemma 8**, trimming | The whole lemma, with no unproved input. See [Trimming](#trimming) | Nothing |
+| Equations (18), (19), (21), (22), costs and cooling | The transport cost of a schedule with a compatible price, the tests (21) for one pair, the control formula (22), and convergence of the largest average to it, given Theorem 1. See [Costs](#costs) | Theorem 1 |
+| Equation (20), lost second moments | Nothing specific. The Lean proof of Theorem 7 does not use it | Written |
+| Equation (23), cost of the frame | The form with a log determinant for each jump | The form with integrals along the segments |
 | **Theorem 9**, empirical risk | Nothing specific | Written |
 | **Corollary 10**, unbounded labels | Clipping, tail limits and the transfer through suprema and infima | Instantiation with the models of the paper |
 
@@ -42,7 +44,7 @@ No theorem here constructs a certificate for the frame model.
 
 ## Theorem 7
 
-[Marked](lean/Marked.lean), `possible_laws_marked`, is the theorem with the maximum tests in place of the price inequalities.
+[Costform](lean/Costform.lean), `possible_laws_cost`, is the theorem as the paper states it. [Marked](lean/Marked.lean), `possible_laws_marked`, is the first half of the proof, with the maximum tests in place of the price inequalities.
 
 The setting is that of the paper: an $n\times d$ matrix with independent standard normal entries, $n/d\to\alpha\in(0,\infty)$, marks $\theta_i$, and a rotation invariant law on orthonormal frames. The one hypothesis that is not proved is `formula_holds`. It says that for every bounded Lipschitz $H$, almost surely,
 
@@ -50,13 +52,15 @@ $$\tfrac1d\log Z\to\inf_q\{A(q)+\alpha\Phi(q)\},$$
 
 which is Theorem 1. Step paths and $A$ are defined in the same file, with the formulas of the paper. $\Phi$ is `value` in [Recur](lean/Recur.lean).
 
-Write $P(H)$ for the limit divided by $\alpha$, and $G(H)=\lim_{t\to\infty}P(tH)/t$. The conclusion is one event of probability one on which, for all laws $\nu$ on marks and scores at once, these are equivalent:
+The conclusion is one event of probability one on which, for all laws $\nu$ on marks and scores at once, these are equivalent:
 
-1. $\nu(H)\le G(H)$ for every bounded Lipschitz $H$;
+1. $I_{S,K}(\nu)\le V(S,K)$ for every piecewise linear schedule $S$ and every compatible price $K$;
 2. some frames have joint empirical laws converging weakly to $\nu$ along the full sequence;
 3. some frames have joint empirical laws converging weakly to $\nu$ along a subsequence.
 
-The paper states the tests as $I_{S,K}(\nu)\le V(S,K)$. Passing from one form to the other uses (21) and (22), which Lean does not prove. No assumption on the law of the marks appears, because it enters only through `formula_holds`.
+No assumption on the law of the marks appears, because it enters only through `formula_holds`.
+
+Write $P(H)$ for the limit divided by $\alpha$, and $G(H)=\lim_{t\to\infty}P(tH)/t$. In `possible_laws_marked` the first condition is $\nu(H)\le G(H)$ for every bounded Lipschitz $H$. The steps of that half are these.
 
 | Step | File |
 |---|---|
@@ -70,7 +74,34 @@ The paper states the tests as $I_{S,K}(\nu)\le V(S,K)$. Passing from one form to
 | Differentiability from the curvature bound, the penalized tilt, and concentration under it | [Approach](lean/Approach.lean), with `test_vector` from [Gradient](lean/Gradient.lean) |
 | The equivalence, for any variational formula of this kind | [Feasible](lean/Feasible.lean) |
 
-## Laws and their costs
+## Costs
+
+[Sched](lean/Sched.lean) has the definitions. A schedule is a list of positive semidefinite increments $a_0,\dots,a_{m-1}$ with sum $I$, run in unit time each, so its clock goes from $0$ to $m$ and not from $0$ to $1$. A compatible price is given by nondecreasing coefficients $\lambda_j\ge0$ and $C\succ0$ through $K_t^{-1}=C+\int_t\lambda\,dS$. The structure `System` is a process with independent Gaussian increments of these covariances, with a mark and an independent uniform seed known at time zero. `System.cost` is $C_{S,K}$, `System.least` is $I_{S,K}$ and `Sched.budget` is $V$. Continuity of the process is not assumed, and the filtration may be larger than the one the process generates.
+
+`system_exists` in [Exists](lean/Exists.lean) proves that every schedule has such a process. The main theorems hold for any choice of processes, one for each schedule.
+
+| Result in the paper | Theorem |
+|---|---|
+| Theorem 7 | `possible_laws_cost` in [Costform](lean/Costform.lean) |
+| (21), the tests for one schedule and price, at any cost $b\ge0$ | `System.single_law` in [Costform](lean/Costform.lean) |
+| (22), $G(H)$ as an infimum over schedules and prices | `zero_temperature` in [Costform](lean/Costform.lean) |
+| $G(H)$ is the almost sure limit of the largest average over frames | `maximum_formula` in [Costform](lean/Costform.lean) |
+
+`maximum_formula` and `possible_laws_cost` have the hypothesis `formula_holds`. `zero_temperature` needs only the order properties of $P$ that follow from it. `System.single_law` has no unproved input.
+
+| Step | File |
+|---|---|
+| The cost as a sum over a grid, and its representation by predictable controls | [Predict](lean/Predict.lean), [Quad](lean/Quad.lean), [Compare](lean/Compare.lean) |
+| Gaussian shifts, and the reward of a control against the recursion | [Shift](lean/Shift.lean), [Merge](lean/Merge.lean), [Control](lean/Control.lean), [Fit](lean/Fit.lean) |
+| The cost of the frame as a finite sum of log determinants, and the budget of its schedule | [Scale](lean/Scale.lean), [LogDet](lean/LogDet.lean), [PathCost](lean/PathCost.lean), [PathSched](lean/PathSched.lean) |
+| A law that passes every price inequality passes the maximum tests | [CostPass](lean/CostPass.lean) |
+| The cooling limit for a fixed schedule and price | [Perturb](lean/Perturb.lean), [Push](lean/Push.lean), [Cool](lean/Cool.lean), [Cooled](lean/Cooled.lean) |
+| Feedback controls that reach the recursion | [Flat](lean/Flat.lean), [Feed](lean/Feed.lean), [Ctrl](lean/Ctrl.lean), [Pick](lean/Pick.lean), [Reach](lean/Reach.lean) |
+| Laws of increments and controls on a grid, their realization on a process, and their weak limits | [Record](lean/Record.lean), [Plans](lean/Plans.lean), [PlanLimit](lean/PlanLimit.lean) |
+| Separation of a law from the laws of smaller cost | [Separate](lean/Separate.lean) |
+| Gaussian variables indexed by a Hilbert space, and the process of a schedule | [Isonormal](lean/Isonormal.lean), [Exists](lean/Exists.lean) |
+
+## Trimming
 
 **Lemma 8.** [TrimFrames](lean/TrimFrames.lean), `trimming_frames`, is the lemma for orthonormal frames and Gaussian matrices. [Trimming](lean/Trimming.lean), `trimming`, is the same statement for any sets of contractions into a fixed Euclidean space.
 
