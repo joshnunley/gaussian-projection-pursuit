@@ -27,4 +27,4 @@ python3 verify.py
 
 ## Who wrote this
 
-OpenAI Codex (GPT-6) wrote the v1.0.0 modules and the marked pressure modules added after it. Claude (Anthropic) rebuilt those modules, wrote the proof map and the verification script, and wrote the modules listed in the map in the tables under "Arrays", "Perturbation", "Theorem 7", "Costs" and "Trimming". No human has independently reviewed the Lean files. See the paper for the research contributions.
+OpenAI Codex (GPT-6) wrote the v1.0.0 modules and the marked pressure modules added after it. Claude (Anthropic) rebuilt those modules, wrote the proof map and the verification script, and wrote the modules listed in the map in the tables under "Arrays", "Perturbation", "Finite systems", "Theorem 7", "Costs" and "Trimming". No human has independently reviewed the Lean files. See the paper for the research contributions.

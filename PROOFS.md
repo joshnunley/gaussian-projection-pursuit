@@ -8,7 +8,7 @@ Theorem and section numbers follow the paper. "Assumed" means the statement is a
 |---|---|---|
 | **Theorem 1**, marked pressure formula | The final comparison: convergence in mean and almost surely follows from the inputs listed below | Those inputs, for the actual random frames. **Theorem 1 is not certified** |
 | **Lemma 2**, matrix support | The inverse price equations, the sign for two inverse pairs, the reverse equations and the cost identity | The finite spin minimization and its duality |
-| **Lemma 3**, synchronized arrays | Positivity and ultrametricity from the Ghirlanda–Guerra identities. Subsequential limits of overlap arrays are synchronized when the identities hold up to errors that tend to zero. Convergence under refinement. The identity for one Gaussian perturbation with an explicit error, and the effect of any leaf energy on the masses of a random tree | The estimates for the actual finite systems, and the choice of a common subsequence |
+| **Lemma 3**, synchronized arrays | Positivity and ultrametricity from the Ghirlanda–Guerra identities. Subsequential limits of overlap arrays are synchronized when the identities hold up to errors that tend to zero. Convergence under refinement. For every sequence of finite systems with bounded row changes and a base energy on a marked tree, the perturbed systems have synchronized limits along a common subsequence, for almost every choice of amplitudes | That the systems of Section 3 are of this form |
 | **Lemma 4**, observation response | Replica identities with shared disorder, the change of measure on finite cascades, and the response from the one-row and two-row tests | The Gaussian encodings of the actual system, and the limit of the two-path recursion |
 | **Lemma 5**, tangent equation | The horizontal integration by parts on the frame, and the price from the three-replica identity | The limiting stationarity identity for the random Hamiltonian |
 | **Lemma 6**, increment on a frame | Nothing specific | Written |
@@ -60,7 +60,22 @@ The input of `Old.synchronized` comes from these steps. The hypotheses are colle
 | The reweighted masses are, after relabelling, masses with the original law times the exponential of the value at the root | `Bush.sway` in [Sway](lean/Sway.lean) |
 | The mean of the log normalizer, its mean distance from the value at the root, and the unchanged law of the common depth | `Bush.press_mean`, `Bush.press_dist` and `Bush.tilted_depth` in [SwayMean](lean/SwayMean.lean) |
 
-`Calm.drift_le` assumes that the log normalizer concentrates around its mean. That bound is not yet proved for the frame model, and it is not yet proved that the perturbed finite systems satisfy the hypotheses of `Sync.limit`.
+**Finite systems.** The next modules put these parts together. A system is given by independent rows, a law on frames, and a base energy that depends on the rows and on Gaussian marks of a random tree. It is described by `Core` in [StirMake](lean/StirMake.lean).
+
+| Step | File |
+|---|---|
+| The log normalizer is close to its mean, for bounded changes in the rows and a Lipschitz dependence on the marks at the root | `Stir.steady` in [Stir](lean/Stir.lean), with [RowSteady](lean/RowSteady.lean) and [RootSteady](lean/RootSteady.lean) |
+| The Gaussian field of all marks and its covariance | `Whole.add` in [TreeField](lean/TreeField.lean) |
+| Every kernel is an inner product of finite vectors, so it is the covariance of a perturbation with marks of its own | `spins_gram` in [Gram](lean/Gram.lean), `Core.stir` in [StirMake](lean/StirMake.lean) |
+| The linear term of each perturbation is close to its mean, on average over its amplitude | `Stir.drift_small` in [StirProbe](lean/StirProbe.lean) |
+| The overlap array of a system, with the exact properties in `Shape` | [Drawn](lean/Drawn.lean), [StirMiss](lean/StirMiss.lean), `Stir.arr_shape` in [StirArray](lean/StirArray.lean) |
+| The defect of each identity is at most the error of its perturbation, and the mean of that error over independent amplitudes | `Stir.defect_le` and `Stir.miss_mean` in [StirDefect](lean/StirDefect.lean) |
+| One random tree serves all system sizes, and one subsequence serves countably many errors | [BushPush](lean/BushPush.lean), `exists_trees` and `common_subsequence` in [OneTree](lean/OneTree.lean) |
+| All errors tend to zero in mean, and the arrays have synchronized limits wherever they tend to zero | `Series.err_tendsto` and `Series.exists_limit` in [SeriesLimit](lean/SeriesLimit.lean), with [Series](lean/Series.lean) |
+| The limits keep the law of the tree overlap | `Series.limit_tree` in [SeriesTree](lean/SeriesTree.lean) |
+| The perturbations change the mean log normalizer by at most a multiple of their total variance | `Series.level_near` in [SeriesFree](lean/SeriesFree.lean) |
+
+It is not yet proved that the interpolated systems of Section 3 are sequences of this form.
 
 **Cascades.** [LeafTree](lean/LeafTree.lean) and [LeafLaw](lean/LeafLaw.lean) build finite trees with a bounded terminal potential. [LeafValue](lean/LeafValue.lean) and [LeafInvariant](lean/LeafInvariant.lean) compute the change of normalizer and show that the depths keep their joint law under the tilt. [PathRecipe](lean/PathRecipe.lean) and [PathTransfer](lean/PathTransfer.lean) give the law of two paths sampled under the same disorder.
 
